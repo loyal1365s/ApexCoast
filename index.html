@@ -94,9 +94,10 @@ header strong{font-size:clamp(17px,2.25vw,36px)}
 @media(max-height:730px){#summary{padding:13px}#summary h1{font-size:34px}#summary h2{font-size:21px}#summary .driver{padding:4px}}
 @media(max-width:900px){#summary{width:48vw}header{flex-wrap:wrap}#menu main{margin-top:98px}footer{gap:3px}#events .cup{padding-top:75px}}
 #outlet button{float:none;display:block;margin:9px 0;width:100%}#outlet input{width:100%;height:65px}#outlet::backdrop{backdrop-filter:none;background:#05091344}#outlet{margin:auto auto auto 4%;width:24vw}
-#gps{pointer-events:auto;cursor:crosshair}#city{z-index:2}</style><dialog id="outlet"></dialog><aside id="city" hidden><canvas id="gps" width="218" height="218"></canvas><div id="nav"></div></aside>
+#gps{pointer-events:auto;cursor:crosshair}#city{z-index:2}#streetStatus{position:absolute;bottom:0;right:0;padding:14px 18px;background:#061523e8;line-height:1.9;border:1px solid #8acde070;border-radius:10px}#streetStatus hr{border:0;border-top:1px solid #ffffff33}#outlet button p{margin:4px 0;font-size:13px;line-height:1.4}
+</style><dialog id="outlet"></dialog><aside id="city" hidden><canvas id="gps" width="218" height="218"></canvas><div id="nav"></div><div id="streetStatus"></div></aside>
 <section id="menu"><header><strong>APEX <em>COAST</em></strong><button id="italia" disabled>458 Italia</button><button id="featured" disabled>Loading GLB…</button><button id="modelButton">3D Models</button><div id="stats"></div><button onclick="$('help').showModal()">Guide</button><button onclick="$('prefs').showModal()">⚙ Settings</button></header>
-<main><small>APEX　 /　 MOTOR CLUB　 /　 11</small><h1 id="nameplate">Ford Mustang GT</h1><div id="modelDetails"></div><div id="result"></div>
+<main><small>APEX　 /　 MOTOR CLUB　 /　 12</small><h1 id="nameplate">Ford Mustang GT</h1><div id="modelDetails"></div><div id="result"></div>
 <div class="row"><button id="prev" aria-label="Previous car">❮</button><strong id="counter"></strong><button id="next" aria-label="Next car">❯</button><input title="Paint" type="color" id="paint" value="#eb4822"></div>
 <div id="ratings"><div id="origin"></div><div id="graphs"></div><div id="compare"><button id="pin"></button><span id="ref"></span></div></div><div id="regular"><div id="eventSetup"><button id="tour">Championships</button><select id="field" aria-label="Total cars including you"><option value="2">2 cars</option><option value="3">3 cars</option><option value="4">4 cars</option><option value="5">5 cars</option><option value="6">6 cars</option></select></div><label id="event"><span id="soloName">Drift practice • Solo</span><input type="checkbox" id="solo"></label><div class="row"><select id="mode"><option>Arcade</option><option>Simulation</option></select><select id="sky"><option>Sunset</option><option>Day</option><option>Rain</option><option>Night</option></select></div>
 <div dir="ltr" class="row">Upgrades<small>STAGE  /  03</small></div><div id="shop"></div><button class="repair"></button><button id="custom" onclick="workshop(true)">Customize car</button><button id="go"></button>
@@ -117,7 +118,7 @@ header strong{font-size:clamp(17px,2.25vw,36px)}
 <input type="file" id="file" accept=".glb"><p>For paint, name the material CarPaint. For spinning wheels, use centered groups WheelFrontL, WheelFrontR, WheelRearL, WheelRearR. Custom imports keep performance upgrades and use their own bodywork. The featured Concept GT uses its built-in model.</p>
 <button id="removeModel">Restore original</button><br><hr>
 <small>ASSETS • Asphalt 02 by Poly Haven (CC0) • MODEL CREDITS</small><p><a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6">Ferrari 458 Italia</a> by vicent091036 via <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf">Three.js</a> • <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mesh simplified and quantized, textures removed, materials and wheel rig adapted. No affiliation with Ferrari.</p><p>Concept GT uses <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Based on Unity Fan’s original model. Geometry simplified and quantized, logo textures omitted, materials and wheel rig adapted for racing. No endorsement implied.</p></dialog>
-<dialog id="help" dir="ltr"><button onclick="this.parentNode.close()">Close ×</button><h2>Driving guide</h2><p>Free roam • N opens the metro map. Click to set a destination. Gold bridges have ramps at both ends. Explore the alleys off the main roads. Damage is off until a race begins. Use C for camera, E near a marker, S to reverse, Esc for garage. Damage reduces acceleration, braking and grip. Repair in the garage or after finishing.</p><p>Use Select championship to choose a cup or Quick race. Select 2–6 cars, including your own. Solo drift disables opponents and traffic.</p>
+<dialog id="help" dir="ltr"><button onclick="this.parentNode.close()">Close ×</button><h2>Driving guide</h2><p>Free roam • Stop and press F to get out. Use movement keys on foot, Shift to run and Q / R or mouse drag to turn the camera. J (B with IJKL) opens street missions. E interacts and X cancels. Return to the cyan P and press F to drive again. N opens the metro map. Click to set a destination. Gold bridges have ramps at both ends. Explore the alleys off the main roads. Damage is off until a race begins. Use C for camera, E near a marker, S to reverse, Esc for garage. Damage reduces acceleration, braking and grip. Repair in the garage or after finishing.</p><p>Use Select championship to choose a cup or Quick race. Select 2–6 cars, including your own. Solo drift disables opponents and traffic.</p>
 <p>Beat your rivals in one lap. Traffic does not count. Arcade adds steering assistance. Brake early on wet roads.</p>
 <b id="binding"></b><p>Accelerate, left, brake and right, in that order.</p>
 <div>Space · Handbrake<br>Shift + throttle · Nitrous<br>C · Camera / M · Sound<br>P · Pause / R · Restart<br>Esc · Return to garage<p>Steer above 33 km/h and tap Space. Release and countersteer to exit. Chain slides for multipliers and nitrous. Hit throttle in the last 0.36 s for a fast launch. Scroll to zoom in the garage.</p></div>
@@ -1446,7 +1447,7 @@ function engine(dt){
  else if(gear>1&&target()<limit*.49)gear--
  let desired=Math.max(780+id*31,target())+(throttle?370:0)+Math.abs(slip)*1900
  engineRPM+=(Math.min(limit,desired)-engineRPM)*(1-Math.exp(-dt*11))
- let now=audio.currentTime,f=engineRPM*c/120,vol=state===1&&!mute?+$('vol').value*.0013:0
+ let now=audio.currentTime,f=engineRPM*c/120,vol=state===1&&!parked&&!mute?+$('vol').value*.0013:0
  osc.frequency.setTargetAtTime(f,now,.035);gain.gain.setTargetAtTime(vol*(throttle?1.05:.52),now,.05)
  engineFilter.frequency.setTargetAtTime(360+brightness*engineRPM*(throttle?.29:.124),now,.045)
  engineLayers.forEach(([o,g],j)=>{
@@ -1820,17 +1821,17 @@ function buildCity(){
 function enterCity(){
  if(!save.cars[id])return
  if(!town)buildCity()
- deck=null;mapSize(false);cityMode=true;start();townTraffic();town.add(me);cam.clearViewOffset();keys={}
+ deck=null;mapSize(false);cityMode=true;start();town.add(me);cam.clearViewOffset();keys={}
  $('hud').hidden=true;$('pad').hidden=true;$('city').hidden=false
  let p=harborRoutes[0].getPointAt(.043),f=harborRoutes[0].getTangentAt(.043)
- x=p.x-f.z*3;d=p.z+f.x*3;camDir=heading=Math.atan2(-f.x,-f.z);v=steer=time=slip=0;last=performance.now();job=null;msgTime=-1;state=1
+ x=p.x-f.z*3;d=p.z+f.x*3;camDir=heading=Math.atan2(-f.x,-f.z);v=steer=time=slip=0;job=null;msgTime=-1;state=1;refreshAt=0;townTraffic();last=performance.now()
 }
 function nearest(){
  return places.find(([i,j])=>Math.hypot(x-i,d-j)<10)
 }
 function notice(msg){cityMsg=msg;msgTime=time+3}
 function visit(){
- if(state!==1||job)return
+ if(state!==1||job||parked||contract)return
  let p=nearest();if(!p)return
  if(p[3]!=='2')v=0
  switch(p[3]){
@@ -1873,12 +1874,16 @@ function cityGPS(){
  c.drawImage(atlas,X(-1200),Z(-1200),2400*scale,2400*scale)
  c.textAlign='center';c.font=wideMap?'bold 8px Arial':'bold 13px Arial'
  for(let [i,j,n,k] of places){c.fillStyle=+k?'#ffbf51':'#75edff';c.fillText(k,X(i),Z(j)+4)}
- let target=job?.route[0]||waypoint
+ if(parked){
+ let u=clamp(X(parked.x),9,209),w=clamp(Z(parked.d),9,209)
+ c.fillStyle='#41ebfa';c.fillRect(u-7,w-7,14,14);c.fillStyle='#09233c';c.fillText('P',u,w+4)
+ }
+ let target=contract?.route[0]||job?.route[0]||waypoint
  if(target){
  let [u,w]=target,dx=X(u)-109,dz=Z(w)-109,m=Math.max(1,Math.abs(dx)/100,Math.abs(dz)/100)
  c.strokeStyle='#ffde66';c.lineWidth=3;c.beginPath();c.arc(109+dx/m,109+dz/m,7,0,2*pi);c.stroke()
  }
- c.save();c.translate(X(x),Z(d));c.rotate(-heading);if(wideMap)c.scale(.56,.56);c.fillStyle='white';c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.fill();c.restore()
+ c.save();c.translate(X(x),Z(d));c.rotate(parked?-camDir:-heading);if(wideMap)c.scale(.56,.56);c.fillStyle='white';c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.fill();c.restore()
 }
 function mapSize(big){
  wideMap=big
@@ -1887,7 +1892,7 @@ function mapSize(big){
 }
 $('gps').onclick=e=>{
  if(!cityMode)return
- if(job){notice('Press X to cancel event');return}
+ if(job||contract){notice('Press X to cancel event');return}
  if(!wideMap)return mapSize(true)
  let rect=$('gps').getBoundingClientRect()
  waypoint=[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height].map(a=>clamp((a-.5)*218/.088,-1196,1196))
@@ -1901,24 +1906,26 @@ function cityFrame(dt){
  let gas=key('KeyW','ArrowUp','KeyI'),brake=key('KeyS','ArrowDown','KeyK')
  let input=key('KeyD','ArrowRight','KeyL')-key('KeyA','ArrowLeft','KeyJ')
  for(let q=dt;q>0;q-=.014){
- cityStep(Math.min(.014,q),input,gas,brake,spec)
+ if(parked)walkStep(Math.min(.014,q),input,gas-brake);else cityStep(Math.min(.014,q),input,gas,brake,spec)
  }
- harborPose(me,x,d,heading,steer*Math.min(.033,Math.abs(v)*.0017))
+ if(!parked){harborPose(me,x,d,heading,steer*Math.min(.033,Math.abs(v)*.0017))
  me.red.color.set(brake?0xff9070:0xff2415)
  for(let {o} of damageParts)if(o.userData.cleanMat===me.red)o.material.color.copy(me.red.color)
- for(let w of me.wheels){w.rotation.x-=v*dt/.34;w.rotation.y=w.position.z<0?-steer*.35:0}
+ wheelMotion(me,v*dt,-steer*.39/(1+v*v*.0017))
  camDir+=Math.atan2(Math.sin(heading-camDir),Math.cos(heading-camDir))*(1-Math.exp(-dt*8))
- let sx=Math.sin(camDir),cz=Math.cos(camDir),back=[7.7,1.6,10][view],ahead=9+Math.abs(v)*.12
+ }
+ let sx=Math.sin(camDir),cz=Math.cos(camDir),back=parked?4.45:[7.7,1.6,10][view],ahead=parked?2.8:9+Math.abs(v)*.12
  if(!deck)for(let t=.65;t<=back;t+=.35){
  let a=x+sx*t,b=d+cz*t
  if(obstructed(a,b,.35)){back=Math.max(.45,t-.5);break}
  }
  let cx=x+sx*back,cd=d+cz*back
- cam.position.set(cx,Math.max(level(cx,cd)+1.65,me.position.y+[3.1,1.7,4.5][view]+(level(cx,cd)-me.position.y)*.68),cd)
- cam.lookAt(x-sx*ahead,level(x-sx*ahead,d-cz*ahead)+.98,d-cz*ahead)
- citySun.castShadow=$('quality').selectedIndex>0;citySun.position.set(x-48,me.position.y+86,d-54);citySun.target.position.copy(me.position)
+ if(parked)cam.position.set(cx,Math.max(level(cx,cd)+1.85,level(x,d)+2.48),cd)
+ else cam.position.set(cx,Math.max(level(cx,cd)+1.65,me.position.y+[3.1,1.7,4.5][view]+(level(cx,cd)-me.position.y)*.68),cd)
+ cam.lookAt(x-sx*ahead,level(x-sx*ahead,d-cz*ahead)+(parked?1.04:.98),d-cz*ahead)
+ citySun.castShadow=$('quality').selectedIndex>0;citySun.position.set(x-48,level(x,d)+86,d-54);citySun.target.position.set(x,level(x,d),d)
  let near=nearest(),km=Math.round(Math.abs(v)*3.6)
- marker.visible=!!job
+ marker.visible=!!job;marker.scale.setScalar(1);missionFrame(dt)
  if(job){
  let [i,j]=job.route[0];marker.position.set(i,level(i,j,job.bridge||null)+2,j);marker.lookAt(x,marker.position.y,d)
  if(time>job.end){notice('Time expired');job=null}
@@ -1933,8 +1940,11 @@ function cityFrame(dt){
  let under=spanAt(x,d),zone=deck?deck.name+' • OVERPASS':under&&rise(along(under,x,d))>4?under.name+' • UNDERPASS':district(x,d)
  for(let [u,w,tile,limit] of cityTiles)tile.visible=Math.abs(u-x)<limit&&Math.abs(w-d)<limit
  citySky.position.copy(cam.position)
- $('nav').innerHTML='<small>'+zone+'　 /　 '+dollars(save.cash)+'</small><h2>'+km+' km/h　'+'<small>DAMAGE OFF</small></h2>'+(state===2?'Paused • P':job?job.name+'　'+Math.ceil(job.end-time)+' s<br>'+(job.speed?'Cross at '+job.speed+'+ km/h':'Gold gates left • '+job.route.length):time<msgTime?cityMsg:near?'[E]　'+near[2]:'G Garage　P Paint　T Tuning　R Repair<br>1 Sprint　2 Speed　3 Race<br>4 / 5 Overpass runs')+(waypoint&&!job?'<br>Destination • '+Math.round(Math.hypot(x-waypoint[0],d-waypoint[1]))+' m':'')+(job||waypoint?'<br>X • Cancel':'')+'<br>N • '+(wideMap?'Click map to set destination':'Metro map')+'　 Esc • Exit'
- cityCars(dt);engine(dt);r.render(town,cam)
+ $('nav').innerHTML='<small>'+zone+'　 /　 '+dollars(save.cash)+'</small><h2>'+(parked?'WALK':km+' km/h')+'　'+'<small>DAMAGE OFF</small></h2>'+(state===2?'Paused • P':job?job.name+'　'+Math.ceil(job.end-time)+' s<br>'+(job.speed?'Cross at '+job.speed+'+ km/h':'Gold gates left • '+job.route.length):time<msgTime?cityMsg:parked?'P on map • Parked car':near?'[E]　'+near[2]:'G Garage　P Paint　T Tuning　R Repair<br>1 Sprint　2 Speed　3 Race<br>4 / 5 Overpass runs')+(waypoint&&!job?'<br>Destination • '+Math.round(Math.hypot(x-waypoint[0],d-waypoint[1]))+' m':'')+(job||waypoint?'<br>X • Cancel':'')+'<br>N • '+(wideMap?'Click map to set destination':'Metro map')+'　 Esc • Exit'
+ let status=$('streetStatus')
+ status.innerHTML=parked?'<b>ON FOOT</b>　Shift • Run　Q / R • Look<br>F • '+(driverDistance()<3.7?'Enter car':'Parked car　'+Math.round(Math.hypot(x-parked.x,d-parked.d))+' m')+(!contract?'<br>'+($('layout').selectedIndex===2?'B':'J')+' • Street missions':''):'F • Exit car at low speed'
+ if(contract)status.innerHTML+='<hr><b>'+contract.title+'　'+Math.ceil(contract.end-time)+' s</b><br>'+contract.prompt+'　'+contract.distance+' m<br>X • Cancel'
+ cityCars(dt);crowdFrame(dt);engine(dt);r.render(town,cam)
 }
 let cityFleet=[]
 function harborPose(car,u,w,yawAngle,roll=0){
@@ -1945,44 +1955,316 @@ function harborPose(car,u,w,yawAngle,roll=0){
  car.position.set(u,h+.018,w)
  car.rotation.set(Math.atan(slope),yawAngle,Math.atan(bank)+roll,'YXZ')
 }
-function townTraffic(){
- cityFleet=bots.map((b,i)=>{
- town.add(b);b.visible=true
- return {b,route:harborRoutes[loops[i%loops.length]],speed:11+i,t:(.13+i*.177)%1,dir:i%3===1?-1:1}
- })
+// Roll in axle space, then turn around the upright steering axis.
+function wheelMotion(car,distance,angle){
+ for(let w of car.wheels){
+ let yaw=0
+ if(w.position.z<0&&angle){
+ let base=fleet[id].base||2.68
+ yaw=Math.atan2(base*Math.tan(angle),base+w.position.x*Math.tan(angle))
+ }
+ let roll=(w.rotation.x-distance/Math.max(.2,w.position.y))%(2*pi)
+ w.rotation.set(roll,clamp(yaw,-.52,.52),0,'YXZ')
+ }
 }
+let parcel,relay,footShade,parkIcon,parkPointer
+let parked=null,walkYaw=0,stride=0,walkSpeed=0,runner=null,contract=null,orbitX=null
+const residents=[],roadPool=[],peopleParts=[],sidewalks=[]
+const streetColors=['#eec348','#f8f8f2','#8c9fb0','#393943','#be453a','#2e6162','#8e392f','#bdd1db','#57749e','#b9a28c']
+function localRoutes(){
+ return loops.map(index=>{
+ let route=harborRoutes[index],best=Infinity,at=0
+ let samples=route.walkSamples??=route.getSpacedPoints(Math.ceil(route.getLength()/9))
+ for(let i=0;i<samples.length;i++){
+ let p=samples[i],dist=(x-p.x)**2+(d-p.z)**2
+ if(dist<best){best=dist;at=i/(samples.length-1)}
+ }
+ return {route,at,dist:Math.sqrt(best)}
+ }).sort((a,b)=>a.dist-b.dist)
+}
+function streetPoint(o){
+ let p=o.route.getPointAt(o.t),f=o.route.getTangentAt(o.t),side=o.side
+ return {u:p.x-f.z*side,w:p.z+f.x*side,fx:f.x*o.dir,fz:f.z*o.dir}
+}
+function placeLocal(o,people,initial){
+ let crowd=people?residents:cityFleet
+ for(let j=0;j<15;j++){
+ let road=sidewalks[Math.floor(Math.random()*Math.min(sidewalks.length,2))]
+ if(road.dist>(people?90:165))road=sidewalks[0]
+ let dir=Math.random()<.5?1:-1,delta=random(initial?8:people?54:104,people?103:206)*(j%2?1:-1)
+ let t=(road.at+delta/road.route.getLength()+1)%1
+ let test={route:road.route,t,dir,side:people?(Math.random()<.5?-1:1)*random(8.45,9.25):3*dir}
+ let q=streetPoint(test)
+ if(Math.hypot(q.u-x,q.w-d)<(initial?6:people?48:91)||obstructed(q.u,q.w,people?.32:1))continue
+ if(crowd.some(a=>a!==o&&a.q&&Math.hypot(q.u-a.q.u,q.w-a.q.w)<(people?2:11)))continue
+ Object.assign(o,test,{q});return
+ }
+}
+function townTraffic(){
+ if(!roadPool.length){
+ for(let i=0;i<30;i++){
+ let src=bots[[2,3,0,4,3,1,5,2][i%8]],b=src.clone(),paint=src.body.clone()
+ paint.color.set(streetColors[i%streetColors.length])
+ b.traverse(n=>{if(n.material===src.body)n.material=paint})
+ b.wheels=src.wheels.map(w=>b.children[0].children[src.children[0].children.indexOf(w)])
+ roadPool.push(b);town.add(b)
+ }
+ createCrowd()
+ }
+ sidewalks.splice(0,sidewalks.length,...localRoutes())
+ cityFleet=roadPool.map((b,i)=>({b,cruise:random(9,17),speed:8,check:i*.056}))
+ for(let o of cityFleet){o.b.visible=false;placeLocal(o,false,true)}
+ residents.length=0
+ for(let i=0;i<52;i++){
+ let person={speed:random(.84,1.63),phase:random(0,6),check:i*.033,height:random(.89,1.06)}
+ residents.push(person);placeLocal(person,true,true)
+ }
+}
+let refreshAt=0
 function cityCars(dt){
- // Reuse the six vehicles on nearby beltways as the player crosses districts.
-
+ if(time>=refreshAt){sidewalks.splice(0,sidewalks.length,...localRoutes());refreshAt=time+1.4}
  for(let o of cityFleet){
- let {b,route,dir}=o,p=route.getPointAt(o.t)
- if(dt&&Math.hypot(x-p.x,d-p.z)>310&&time>=(o.nextCheck||0)){
- o.nextCheck=time+2
- let best=300
- for(let ix of loops){
- let curve=harborRoutes[ix]
- for(let j=0;j<96;j++){
- let q=curve.getPointAt(j/96),dist=Math.hypot(x-q.x,d-q.z)
- if(dist>=best)continue
- let t=(1+j/96+dir*(o.speed%2?1:-1)*(125+(o.speed-11)*17)/curve.getLength())%1
- let candidate=curve.getPointAt(t)
- if(Math.hypot(candidate.x-x,candidate.z-d)<115||cityFleet.some(a=>a!==o&&a.route===curve&&a.route.getPointAt(a.t).distanceTo(candidate)<25))continue
- best=dist;route=o.route=curve;o.t=t;p=candidate
+ let b=o.b
+ if(time>=o.check&&(!o.q||Math.hypot(o.q.u-x,o.q.w-d)>248)){
+ o.check=time+1.8;placeLocal(o,false,false)
  }
+ if(!o.q)continue
+ let {u,w,fx,fz}=o.q,gap=Infinity
+ function avoid(a,z,width){
+ let dx=a-u,dz=z-w,front=dx*fx+dz*fz
+ if(front>0&&front<gap&&Math.abs(dx*fz-dz*fx)<width)gap=front
  }
+ if(!deck)avoid(x,d,parked?1.55:2.15)
+ if(parked&&!parked.deck)avoid(parked.x,parked.d,2.2)
+ for(let a of cityFleet)if(a!==o&&a.q)avoid(a.q.u,a.q.w,2.1)
+ for(let a of residents)if(a.q)avoid(a.q.u,a.q.w,1.35)
+ let target=clamp((gap-5)*1.35,0,o.cruise)
+ o.speed+=clamp(target-o.speed,-12*dt,3.6*dt)
+ let travel=Math.min(o.speed*dt,Math.max(0,gap-4.5))
+ if(!parked&&!deck&&dt&&Math.abs((x-u)*fx+(d-w)*fz)<4.35&&Math.abs((x-u)*fz-(d-w)*fx)<2.04){
+ if(v*(-Math.sin(heading)*(x-u)-Math.cos(heading)*(d-w))<0)v*=-.15
  }
- let f=route.getTangentAt(o.t).multiplyScalar(dir)
- p.x-=f.z*3;p.z+=f.x*3
- let dx=x-p.x,dz=d-p.z,front=dx*f.x+dz*f.z,lat=dx*f.z-dz*f.x
- let stop=!deck&&front>0&&front<10&&Math.abs(lat)<2.5
- if(!deck&&dt&&Math.abs(front)<4.3&&Math.abs(lat)<2.05){
- let closing=v*(-Math.sin(heading)*dx-Math.cos(heading)*dz)
- if(closing<0)v*=-.18
+ o.t=(o.t+1+o.dir*travel/o.route.getLength())%1;o.q=streetPoint(o)
+ b.visible=Math.hypot(u-x,w-d)<160
+ if(!b.visible)continue
+ harborPose(b,u,w,Math.atan2(-fx,-fz))
+ let f=o.route.getTangentAt((o.t+1+o.dir*4/o.route.getLength())%1).multiplyScalar(o.dir)
+ wheelMotion(b,travel,clamp((fz*f.x-fx*f.z)*.68,-.36,.36))
  }
- if(!stop)o.t=(o.t+1+dir*dt*o.speed/route.getLength())%1
- b.visible=Math.hypot(dx,dz)<235;harborPose(b,p.x,p.z,Math.atan2(-f.x,-f.z))
- if(!stop)for(let w of b.wheels)w.rotation.x-=o.speed*dt/.34
+}
+// Shared articulated body parts keep the crowd to a handful of draw calls.
+function createCrowd(){
+ for(let geo of [new T.SphereGeometry(1,10,8),new T.CylinderGeometry(.87,1,1,10),cube]){
+ let batch=new T.InstancedMesh(geo,new T.MeshStandardMaterial({roughness:.82}),1600)
+ batch.frustumCulled=false;batch.castShadow=true;town.add(batch);peopleParts.push(batch)
  }
+ runner=mesh(new T.TorusGeometry(.58,.046,8,40),new T.MeshBasicMaterial({color:0xffbd39}),town)
+ runner.rotation.x=-pi/2;runner.visible=false
+ parcel=new T.Group();relay=new T.Group();town.add(parcel,relay)
+ box(parcel,0xc98c4c,0,.205,0,.55,.41,.44);box(parcel,0xffdda1,0,.207,0,.092,.418,.452)
+ box(parcel,0xfff6ea,.136,.414,.02,.128,.008,.18)
+ box(relay,0x202736,0,.1,0,.74,.2,.55)
+ box(relay,0x617786,0,.78,0,.63,1.28,.46)
+ for(let side of [-1,1]){
+ box(relay,0x172431,0,.88,side*.238,.5,.78,.025)
+ for(let j=0;j<4;j++)box(relay,0x7b8fa2,0,.61+j*.062,side*.26,.38,.023,.04)
+ box(relay,new T.MeshBasicMaterial({color:0x65eaff}),0,1.06,side*.255,.34,.095,.038)
+ }
+ box(relay,0xffb83f,0,1.44,0,.72,.09,.54)
+ footShade=mesh(new T.CircleGeometry(.38,32),new T.MeshBasicMaterial({color:0x121723,transparent:true,opacity:.42,depthWrite:false}),town)
+ parkIcon=new T.Group();town.add(parkIcon)
+ parkPointer=mesh(new T.ConeGeometry(.19,.35,5),new T.MeshBasicMaterial({color:0x43eaff}),parkIcon);parkPointer.rotation.z=pi
+ for(let item of [parcel,relay,footShade,parkIcon])item.visible=false
+}
+const puppet=new T.Object3D(),joint=new T.Object3D(),coatColors=[0x31536b,0xb04d3c,0x394150,0x198782,0x996081,0xd1af7d,0x3e538b,0xe4ded2]
+function figure(u,w,y,yaw,phase,pace,i,height=1){
+ let hero=i<0,skin=[0xb77851,0xf1bb95,0x76462e,0xd99e70][Math.abs(i)%4],coat=hero?0xed7527:coatColors[i%8],jeans=hero?0x192636:[0x32323a,0x29455b,0x463f39][i%3],hair=0x241d1c
+ let step=Math.sin(phase)*pace,bob=Math.abs(Math.sin(phase))*.044*pace
+ puppet.position.set(u,y,w);puppet.rotation.y=yaw;puppet.scale.setScalar(height);puppet.updateMatrix()
+ function part(type,color,x,h,z,a,b,c,angle=0){
+ let m=peopleParts[type];joint.position.set(x,h,z);joint.rotation.x=angle;joint.scale.set(a,b,c);joint.updateMatrix()
+ joint.matrix.premultiply(puppet.matrix);m.setMatrixAt(m.count,joint.matrix);m.setColorAt(m.count++,new T.Color(color))
+ }
+ function limb(color,x,h,z,len,r,angle){
+ let dy=-Math.cos(angle)*len,dz=-Math.sin(angle)*len
+ part(1,color,x,h+dy/2,z+dz/2,r,len+.038,r,angle)
+ return [h+dy,z+dz]
+ }
+ let hip=.92+bob
+ part(0,jeans,0,hip,0,.185,.135,.135)
+ part(1,coat,0,hip+.306,-.014,.231,.54,.143,-.05)
+ part(0,coat,0,hip+.527,-.024,.239,.097,.148)
+ part(1,skin,0,hip+.624,-.036,.071,.14,.072)
+ part(0,skin,0,hip+.772,-.053,.113,.146,.122)
+ part(0,hair,0,hip+.839,-.025,.12,.109,.124)
+ part(0,skin,0,hip+.765,-.171,.024,.035,.023)
+ for(let side of [-1,1]){
+ part(0,hair,side*.047,hip+.792,-.163,.012,.009,.008)
+ part(0,coat,side*.213,hip+.514,-.006,.102,.094,.093)
+ let leg=step*side*.56+.12*pace
+ let [k,l]=limb(jeans,side*.102,hip,0,.425,.092,leg)
+ let [ankle,z]=limb(jeans,side*.102,k,l,.415,.074,leg-.24*pace-Math.max(0,-side*Math.cos(phase))*.63*pace)
+ part(0,0x15181d,side*.102,Math.max(.065,ankle),z-.056,.085,.069,.148)
+ part(0,0xe2e3dc,side*.102,Math.max(.027,ankle-.04),z-.063,.085,.024,.146)
+ let arm=-side*step*.58-.13
+ let [elbow,ez]=limb(coat,side*.23,hip+.527,-.01,.298,.08,arm)
+ let [hand,hz]=limb(coat,side*.23,elbow,ez,.253,.062,arm+.28+.36*pace)
+ part(0,skin,side*.23,hand-.042,hz,.05,.082,.05)
+ }
+ if(hero){
+ part(0,0x192638,0,hip+.335,.146,.169,.221,.092)
+ part(2,0x24344a,0,hip+.277,.198,.266,.153,.078)
+ for(let sign of [-1,1]){
+ part(2,0x182437,sign*.135,hip+.538,0,.05,.057,.27)
+ part(2,0x182437,sign*.135,hip+.4,-.13,.044,.25,.036)
+ part(2,0xe9e9d7,sign*.23,hip+.408,-.009,.155,.033,.155)
+ }
+ if(contract?.i===0&&contract.route.length===1)part(2,0xc98c4c,0,hip+.31,.303,.3,.28,.2)
+ part(2,0xffc260,0,hip+.37,.231,.23,.035,.01)
+ part(0,0x192638,0,hip+.874,-.063,.129,.091,.144)
+ part(2,0x192638,0,hip+.857,-.203,.198,.023,.108)
+ }
+}
+function crowdFrame(dt){
+ for(let m of peopleParts)m.count=0
+ if(parked)figure(x,d,level(x,d),walkYaw,stride,Math.min(1,walkSpeed/3),-1)
+ residents.forEach((o,i)=>{
+ if(time>=o.check&&(!o.q||Math.hypot(o.q.u-x,o.q.w-d)>128)){
+ o.check=time+2;placeLocal(o,true,false)
+ }
+ if(!o.q)return
+ let advance=dt*o.speed
+ let t=(o.t+1+o.dir*advance/o.route.getLength())%1
+ let q=streetPoint({...o,t})
+ if(obstructed(q.u,q.w,.32)||cityFleet.some(a=>a.q&&Math.hypot(q.u-a.q.u,q.w-a.q.w)<3.5)){
+ o.dir*=-1;q=o.q;t=o.t;advance=0
+ }
+ if(Math.hypot(q.u-x,q.w-d)>(parked?.72:1.55)&&!onCar(q.u,q.w)){o.t=t;o.q=q;o.phase+=advance*4.3}
+ let {u,w,fx,fz}=o.q
+ if(Math.hypot(u-x,w-d)<96)figure(u,w,heightAt(u,w),Math.atan2(-fx,-fz),o.phase,.62,i,o.height)
+ })
+ for(let m of peopleParts){m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+}
+function driverDistance(){
+ return parked&&deck===parked.deck?Math.hypot(x-parked.x,d-parked.d):Infinity
+}
+function onCar(u,w){
+ if(!parked||deck!==parked.deck)return false
+ let dx=u-parked.x,dz=w-parked.d,c=Math.cos(parked.heading),s=Math.sin(parked.heading)
+ return Math.abs(dx*c-dz*s)<fleet[id].width*.5+.25&&Math.abs(dx*s+dz*c)<fleet[id].length*.5+.23
+}
+function canWalk(u,w){
+ if(Math.max(Math.abs(u),Math.abs(w))>1198||onCar(u,w))return false
+ if(deck)return Math.abs(across(deck,u,w))<7.25
+ let span=spanAt(u,w)
+ if(span&&rise(along(span,u,w))>.09&&rise(along(span,u,w))<3)return false
+ return !obstructed(u,w,.32)&&!cityFleet.some(o=>o.q&&Math.hypot(o.q.u-u,o.q.w-w)<2.28)
+}
+function toggleCar(){
+ if(state!==1)return
+ if(parked){
+ if(driverDistance()>3.7)return notice('Move closer to your car')
+ if(contract?.footOnly)return notice('Finish on foot or press X to cancel')
+ ;({x,d,heading,deck}=parked);parked=null;camDir=heading;walkSpeed=0;keys={};msgTime=-1;return
+ }
+ if(job)return notice('Finish the event or cancel with X')
+ if(Math.abs(v)>1.3)return notice('Stop to exit • Hold Space')
+ for(let side of [-1,1]){
+ let u=x+side*Math.cos(heading)*1.85,w=d-side*Math.sin(heading)*1.85
+ if(!canWalk(u,w))continue
+ parked={x,d,heading,deck}
+ harborPose(me,x,d,heading)
+ x=u;d=w;camDir=walkYaw=heading;walkSpeed=stride=v=steer=0;keys={};msgTime=-1
+ return
+ }
+ notice('Doors blocked • Move the car')
+}
+function walkStep(h,input,forward){
+ time+=h
+ camDir+=((+!!keys.KeyQ)-(+!!keys.KeyR))*h*2.45
+ let mag=Math.hypot(input,forward)
+ walkSpeed=mag?(keys.ShiftLeft||keys.ShiftRight?5.65:2.24):0
+ if(!mag)return
+ let dir=camDir-Math.atan2(input,forward)
+ walkYaw+=Math.atan2(Math.sin(dir-walkYaw),Math.cos(dir-walkYaw))*(1-Math.exp(-h*16))
+ let u=x-Math.sin(dir)*h*walkSpeed,w=d-Math.cos(dir)*h*walkSpeed
+ if(deck){
+ let t=along(deck,u,w)
+ if(t<=516||t>=1024)deck=null
+ }else{
+ let b=spanAt(u,w,7.25)
+ if(b&&(along(b,x,d)<=516||along(b,x,d)>=1024))deck=b
+ }
+ let a=x,b=d
+ if(canWalk(u,d))x=u
+ if(canWalk(x,w))d=w
+ stride+=Math.hypot(x-a,d-b)*(walkSpeed>3?2.74:4.15)
+}
+window.addEventListener('pointerdown',e=>{
+ if(cityMode&&parked&&state===1&&e.target===r.domElement)orbitX=e.clientX
+})
+window.addEventListener('pointermove',e=>{
+ if(parked&&orbitX!==null&&e.buttons&&state===1){camDir-=(e.clientX-orbitX)*.008;orbitX=e.clientX}
+})
+window.addEventListener('pointerup',()=>orbitX=null)
+const jobs=[
+ ['Parcel express','Pick up a parcel and deliver it on foot. You can drive between stops.',380,170],
+ ['Sidewalk dash','Sprint through five street gates. Stay on foot.',540,56],
+ ['Grid maintenance','Find three power boxes and hold E for two seconds at each.',720,210]]
+function missions(){
+ if(!parked||contract||state!==1)return
+ if(deck||spanAt(x,d))return notice('Move to street level away from the bridge')
+ let panel=$('outlet')
+ panel.innerHTML='<small>NEW HARBOR　 /　 '+(save.tasks||0)+' COMPLETED</small><h2>Street missions</h2>'
+ jobs.forEach(([title,desc,pay,limit],i)=>{
+ let b=document.createElement('button')
+ b.innerHTML='<b>'+title+'　+'+dollars(pay)+'</b>　'+limit+' s<p>'+desc+'</p>'
+ b.onclick=()=>{panel.close();beginMission(i)}
+ panel.append(b)
+ })
+ let b=document.createElement('button');b.textContent='Close';b.onclick=()=>panel.close();panel.append(b)
+ state=2;keys={};panel.onclose=()=>{if(cityMode)state=1;keys={}};panel.showModal()
+}
+function beginMission(i){
+ let [title,,pay,limit]=jobs[i],road=localRoutes()[0],route=[],distance=road.route.getLength()
+ let direction=Math.random()<.5?1:-1
+ for(let offset of [[12,215],[8,35,64,94,125],[15,94,174]][i]){
+ let t=(road.at+1+direction*offset/distance)%1
+ let {u,w}=streetPoint({route:road.route,t,dir:1,side:8.75*direction})
+ if(obstructed(u,w,.45)||spanAt(u,w,9))return notice('Route blocked • Try again nearby')
+ route.push([u,w])
+ }
+ if(i===1&&Math.hypot(x-route[0][0],d-route[0][1])>70)return notice('Move closer to a main road')
+ waypoint=null;msgTime=-1;mapSize(false)
+ contract={i,title,pay,end:time+limit,route,footOnly:i===1,progress:0}
+}
+function missionFrame(dt){
+ runner.visible=parcel.visible=relay.visible=false
+ parkIcon.visible=!!parked&&driverDistance()>4
+ if(parkIcon.visible)parkIcon.position.set(parked.x,me.position.y+2.45+.1*Math.sin(time*3),parked.d)
+ footShade.visible=!!parked
+ if(parked){
+ footShade.position.set(x,level(x,d)+.04,d)
+ footShade.rotation.set(-pi/2+(level(x,d-1)-level(x,d+1))/2,0,(level(x+1,d)-level(x-1,d))/2,'ZXY')
+ }
+ if(!contract)return
+ let task=contract,[u,w]=task.route[0]
+ if(time>task.end){contract=null;notice('Mission expired');return}
+ let distance=Math.hypot(x-u,d-w),near=parked&&!deck&&distance<2.65
+ let prop=task.i===0?parcel:task.i===2?relay:null
+ if(prop){prop.visible=true;prop.position.set(u,heightAt(u,w),w)}
+ runner.visible=true;runner.position.set(u,heightAt(u,w)+.12,w)
+ runner.scale.setScalar(2+.17*Math.sin(time*4))
+ marker.visible=true;marker.position.set(u,heightAt(u,w)+1.6,w);marker.scale.setScalar(task.i===1?.36:.12);marker.lookAt(cam.position)
+ let use=near&&keys.KeyE&&state===1
+ task.progress=use?task.progress+dt:0
+ task.prompt=!parked?'Exit car • F':task.i===1?'Run through the gold gate':task.i===2?'Hold E • Restore power '+Math.floor(task.progress*50)+'%':task.route.length===2?'E • Pick up parcel':'E • Deliver parcel'
+ task.distance=Math.ceil(distance)
+ if(!near||!(task.i===1||task.i===0&&use||task.i===2&&task.progress>=2))return
+ task.route.shift();task.progress=0;keys.KeyE=false
+ if(task.route.length){signal(1);task.distance=Math.round(Math.hypot(x-task.route[0][0],d-task.route[0][1]));return}
+ save.cash+=task.pay;save.tasks=(save.tasks||0)+1;persist();signal(0)
+ notice('Mission complete • +'+dollars(task.pay));contract=null;runner.visible=marker.visible=parcel.visible=relay.visible=false
 }
 function cityStep(h,input,gas,brake,spec){
  time+=h
@@ -2003,6 +2285,11 @@ function cityStep(h,input,gas,brake,spec){
  heading-=clamp(turn+(keys.Space?steer*.32:0)+assist,-cap,cap)*h
  if(!allowed(x,d))heading=previous
  let u=x-Math.sin(heading)*v*h,w=d-Math.cos(heading)*v*h
+ if(!deck&&residents.some(a=>{
+ if(!a.q)return false
+ let dx=a.q.u-x,dz=a.q.w-d,forward=-(dx*Math.sin(heading)+dz*Math.cos(heading))*Math.sign(v)
+ return forward>0&&forward<2.95+Math.abs(v)*h&&Math.abs(dx*Math.cos(heading)-dz*Math.sin(heading))<1.32
+ })){v=0;return}
  // A vehicle changes level only through a ramp mouth.
  if(deck){
  let t=along(deck,u,w)
@@ -2062,7 +2349,7 @@ let drag=null
 $('menu').onpointerdown=e=>{if(e.target===$('menu')&&e.clientX>innerWidth*.39){drag=e.clientX;e.target.setPointerCapture(e.pointerId)}}
 $('menu').onpointermove=e=>{if(drag!==null){rotation+=(e.clientX-drag)*.011;drag=e.clientX}}
 $('menu').onlostpointercapture=()=>drag=null
-function home(msg){me.rotation.order="XYZ";keys={};if(cityMode){for(let {b} of cityFleet)S.add(b);cityFleet=[]}cityMode=false;$('city').hidden=true;flares.forEach(o=>o.visible=false);cam.fov=60;studio.add(me);state=0;$('menu').hidden=false;$('hud').hidden=$('pad').hidden=true;garage(msg)}
+function home(msg){me.rotation.order="XYZ";keys={};if(cityMode){cityFleet=[];contract=parked=null;orbitX=null}cityMode=false;$('city').hidden=true;flares.forEach(o=>o.visible=false);cam.fov=60;studio.add(me);state=0;$('menu').hidden=false;$('hud').hidden=$('pad').hidden=true;garage(msg)}
 function start(){
 if(!save.cars[id]){if(save.cash>=fleet[id].cost){save.cash-=fleet[id].cost;save.cars[id]=true;garage()}return}
 loadTrack(selected<0?0:selected*2+round)
@@ -2075,7 +2362,7 @@ $('menu').hidden=true;$('hud').hidden=false;$('pad').hidden=!matchMedia('(pointe
 }
 $('go').onclick=()=>{$('go').blur();if(!save.cars[id])start();else if($('solo').checked)pickEvent(-1);else schedule()}
 onkeydown=e=>{let k=e.code;keys[k]=true;if(e.repeat)return;if(k==='KeyM')mute=!mute;
-if(cityMode){if($('outlet').open)return;if(k==='Escape')home();if(k==='KeyN')mapSize(!wideMap);if(k==='KeyX'){waypoint=null;job=null;notice('Navigation cleared')}if(k==='KeyE')visit();if(k==='KeyC')view=(view+1)%3;if(k==='KeyP')state=3-state;return}if(!state){
+if(cityMode){if($('outlet').open)return;if(k==='Escape')home();if(k==='KeyN')mapSize(!wideMap);if(k==='KeyF')toggleCar();if(k==='KeyB'||k==='KeyJ'&&$('layout').selectedIndex!==2)missions();if(k==='KeyX'){waypoint=null;job=null;contract=null;notice('Navigation cleared')}if(k==='KeyE')visit();if(k==='KeyC')view=(view+1)%3;if(k==='KeyP')state=3-state;return}if(!state){
  if(!document.querySelector('dialog[open]')&&!e.target.matches('select,input')&&['ArrowLeft','ArrowRight'].includes(k)){e.preventDefault();choose(k==='ArrowLeft'?-1:1)}
  return}
 if(k==='Escape')home();if(k==='KeyC')view=(view+1)%3;if(k==='KeyR')start();if(k==='KeyP')state=3-state}
@@ -2103,7 +2390,7 @@ a=clamp(a,-.85,.85);x+=v*Math.sin(a)*dt;d+=v*Math.cos(a)*dt
 x+=side*dt;side*=Math.exp(-4*dt);a+=spin*dt;spin*=Math.exp(-5*dt);shock*=Math.exp(-9*dt);rail(dt);rank=1
 let diff=Math.min(1,.55+spec.acc*.055)*[.79,1,1.16][$('difficulty').selectedIndex]
 if(!solo)driveField(dt,diff)
-rail();for(let w of me.wheels){w.rotation.order='YXZ';w.rotation.x-=v*dt/Math.max(.15,w.position.y);w.rotation.y=w.position.z<0?-steer*.24+slip*.62:0}
+rail();wheelMotion(me,v*dt,-steer*.24+slip*.62)
 if(d>=L+15)finish()
 }
 let prevFrame='',last=performance.now()
