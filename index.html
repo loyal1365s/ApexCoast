@@ -41,7 +41,7 @@ header{top:10px}#shop button{line-height:1.3}#custom,select{padding:8px}main .ro
 @media(max-height:760px){main{margin-top:72px}#ratings{padding:6px 10px}.metric{min-height:16px}main p{display:none}header{top:4px}#custom,#go,select{padding:6px}}
 </style>
 <section id="menu"><header><strong>APEX <em>COAST</em></strong><div id="stats"></div><button onclick="$('help').showModal()">Guide</button><button onclick="$('prefs').showModal()">⚙ Settings</button></header>
-<main><small>APEX　 /　 GARAGE 05</small><h1 id="nameplate">Ford Mustang GT</h1><div id="result"></div>
+<main><small>APEX　 /　 GARAGE 06</small><h1 id="nameplate">Ford Mustang GT</h1><div id="result"></div>
 <div class="row"><button id="prev" aria-label="Previous car">❮</button><strong id="counter"></strong><button id="next" aria-label="Next car">❯</button><input title="Paint" type="color" id="paint" value="#eb4822"></div>
 <div id="ratings"><div id="origin"></div><div id="graphs"></div><div id="compare"><button id="pin"></button><span id="ref"></span></div></div><div id="regular"><label id="event"><span id="soloName">Drift practice • Solo</span><input type="checkbox" id="solo"></label><div class="row"><select id="mode"><option>Arcade</option><option>Simulation</option></select><select id="sky"><option>Sunset</option><option>Day</option><option>Rain</option><option>Night</option></select></div>
 <div dir="ltr" class="row">Upgrades<small>STAGE  /  03</small></div><div id="shop"></div><button id="custom" onclick="workshop(true)">Customize car</button><button id="go"></button>
@@ -59,7 +59,7 @@ header{top:10px}#shop button{line-height:1.3}#custom,select{padding:8px}main .ro
 <p>Beat three rivals in one lap. Traffic does not count. Arcade adds steering assistance. Brake early on wet roads.</p>
 <b id="binding"></b><p>Accelerate, left, brake and right, in that order.</p>
 <div>Space · Handbrake<br>Shift + throttle · Nitrous<br>C · Camera / M · Sound<br>P · Pause / R · Restart<br>Esc · Return to garage<p>Steer above 33 km/h and tap Space. Release and countersteer to exit. Chain slides for multipliers and nitrous. Hit throttle in the last 0.36 s for a fast launch. Scroll to zoom in the garage.</p></div>
-<p>Pin a car, then use the garage arrows to compare. Gold shows your current car and blue shows the pinned one. Longer bars are better. Ratings are in-game estimates without nitro or launch bonuses. Buy upgrades with credits. Cosmetic parts are included. Each car keeps its own setup.</p></dialog>
+<p>Cars are ordered by price, then by stock power, top speed and acceleration with equal weights. Pin a car, then use the garage arrows to compare. Gold shows your current car and blue shows the pinned one. Longer bars are better. Ratings are in-game estimates without nitro or launch bonuses. Buy upgrades with credits. Cosmetic parts are included. Each car keeps its own setup.</p></dialog>
 <dialog id="summary" dir="ltr"></dialog>
 <aside id="hud" hidden=""><div id="turn"></div><div id="drifts"></div><div id="info"></div><div id="track"></div><canvas width="180" height="180" id="map"></canvas><div id="note"></div><div id="speed"></div></aside>
 <div id="pad" hidden=""><button data-k="KeyA">◀</button><button data-k="KeyD">▶</button><span style="float:right"><button data-k="ShiftLeft">⚡</button><button data-k="KeyS">STOP</button><button data-k="KeyW">▲</button></span></div>
@@ -151,6 +151,9 @@ const fleet=[
  ['BMW M4 Competition','Germany','AWD',523,284,9.47,1.09,16,4.79,1.89,1.394,2.86,-.94,-.24,.60,1.65,.817,.974,'#d9b314',1800],
  ['Chevrolet Corvette C8','USA','RWD',495,296,10.42,1.15,17,4.63,1.94,1.225,2.72,-1.41,-.57,.16,1.27,.615,.895,'#00a9ce',2200]
 ].map(([name,country,drive,hp,top,acc,grip,brakes,length,width,height,base,A,B,C,D,nose,deck,color,cost])=>({name,country,drive,hp,top,acc,grip,brakes,length,width,height,base,A,B,C,D,nose,deck,color,cost}))
+// Keep the save slots stable even when the display order changes.
+const merit=m=>(m.hp/565+m.top/301+m.acc/10.42)/3
+const order=fleet.map((_,i)=>i).sort((a,b)=>fleet[a].cost-fleet[b].cost||merit(fleet[a])-merit(fleet[b]))
 const me=new T.Group();S.add(me)
 function buildCar(p,i,paint,kit,levels,detail=true){
  const {length,width,height,base,A,B,C,D,nose,deck,name}=fleet[i]
@@ -182,12 +185,12 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.setIndex(idx);geo.computeVertexNormals()
  return mesh(geo,m,root)}
  const lerp=(x,y,t)=>x+(y-x)*t,curve=t=>Math.min(1,Math.max(0,t)),smooth=t=>curve(t)**2*(3-2*curve(t))
- const waist=z=>W-.072*curve((Math.abs(z)-L+.39)/.39)**2+(wide*.024+.016)*Math.exp(-((Math.abs(z)-F)**2)/.3)
- const top=z=>lerp(nose,deck,(z+L)/length)+(.049+(mid?.067:0))*Math.exp(-((Math.abs(z)-F)**2)/.25)+.034*Math.sin((z+L)/length*pi)
+ const waist=z=>W-[.111,.135,.073,.096,.102,.154][i]*curve((Math.abs(z)-L+.39)/.39)**2+(wide*.024+[.028,.037,.007,.013,.034,.047][i])*Math.exp(-((Math.abs(z)-F)**2)/.3)
+ const top=z=>lerp(nose,deck,(z+L)/length)+(.049+(mid?.067:0))*Math.exp(-((Math.abs(z)-F)**2)/.25)+.034*Math.sin((z+L)/length*pi)+[.024,.038,.045,.059,.028,.078][i]*smooth((z+L)/1.1)*(1-smooth((z-C)/1.1))
  const arch=z=>Math.sqrt(Math.max(0,(R+.042)**2-(Math.abs(z)-F)**2))
  const bottom=z=>arch(z)>0?R+arch(z):.161
  const belt=(z,t)=>[waist(z)*(.965+.04*Math.sin(pi*t)-.014*Math.sin(2*pi*t)),lerp(bottom(z),top(z)-.049,t),z]
- const lid=(z,t)=>[waist(z)*.965*t,top(z)-.049*t**8+.018*Math.exp(-((Math.abs(t)-.72)**2)/.011),z]
+ const lid=(z,t)=>[waist(z)*.965*t,top(z)-.049*t**6+.018*Math.exp(-((Math.abs(t)-.72)**2)/.011),z]
  const res=detail?260:78
  patch(body,res,36,(a,b)=>lid(lerp(-L,L,a),b*2-1))
  for(let s of [-1,1]){
@@ -197,21 +200,44 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  return [q[0]*(1+(.04*Math.sin(pi*t)-.014*Math.sin(2*pi*t))*Math.abs(b*2-1)**4/.965),lerp(.16,q[1],a),z]})
  }
  put(black,0,.20,0,width*.83,.10,length*.98)
- // Separate glazed greenhouse, roof skin, pillars and window trim
+ // A distinct roof rail, tumblehome and rear quarter for each platform.
+ const roofWidth=[.722,.718,.764,.752,.738,.696][i]
+ const pillarStart=[.74,.69,.78,.82,.75,.54][i]
  const cabin=(z,t)=>{
- let h=Math.min(curve((z-A)/(B-A)),curve((D-z)/(D-C)));h=h+.13*Math.sin(h*pi)
- let crown=height-.04*((z-(B+C)/2)/(C-B))**2
- return [W*(.902-.187*h)*t,lerp(top(z)-.027,crown,h)-.039*t**4,z]}
- patch(glass,92,32,(a,b)=>cabin(lerp(A,D,a),b*2-1))
+ const f=curve((z-A)/(B-A)),b=curve((D-z)/(D-C))
+ const h=f*b,curveRoof=h+Math.sin(h*pi)*[.137,.106,.101,.111,.163,.135][i]
+ const crown=height-.046*((z-(B+C)/2)/(C-B))**2
+ const y=lerp(top(z)-.013,crown,curveRoof)
+ return [W*lerp(.901,roofWidth,curveRoof)*t,y-.032*t**4,z+(.094*(1-f)-.11*(1-b))*t*t]}
+ const tint=material(0x243548,.45,.105)
+ if(detail){tint.transparent=true;tint.opacity=.795;tint.depthWrite=false;tint.side=T.FrontSide}
+ const pane=(a,b)=>cabin(lerp(A,D,a),1-2*b)
+ patch(tint,92,32,pane)
  patch(body,22,24,(a,b)=>{let v=cabin(lerp(B,C,a),b*2-1);v[1]+=.012;return v})
+ if(detail){
+ const trim=material(0x181b21,0,.73)
+ patch(trim,45,12,(a,b)=>{let z=lerp(A,D,a);return [W*(b*2-1)*.9,top(z)+.008,z]})
+ for(let s of [-1,1]){
+ let seat=mesh(new T.SphereGeometry(1,16,10),trim,root)
+ seat.scale.set(.235,.25,.115);seat.position.set(s*.36,height-.332,(B+C)/2+.16)
+ let headrest=mesh(new T.SphereGeometry(1,20,12),trim,root)
+ headrest.scale.set(.123,.093,.076);headrest.position.set(s*.36,height-.155,(B+C)/2+.196)
+ tube(black,.01,[[s*.047,top(A)+.02,A-.007],[s*.39,top(A)+.016,A+.008],[s*.65,top(A)-.004,A+.06]])
+ }
+ annulus(root,black,-.364,height-.319,B+.053,.152,.019,'z').rotation.x=-.28
+ put(black,0,height-.097,B+.045,.232,.065,.051)
+ }
  for(let s of [-1,1]){
  const sill=z=>[s*W*.94,top(z)-.062,z]
  const side=(z,t)=>{let v=cabin(z,s),u=sill(z);return v.map((q,j)=>lerp(u[j],q,t))}
- patch(glass,80,12,(a,b)=>side(lerp(A,D,a),b))
- for(let [l,r,d] of [[A,B,.035],[B,C,.027],[C,D,sedan?.078:.059]])tube(body,d,Array.from({length:14},(_,j)=>cabin(lerp(l,r,j/13),s)))
+ patch(tint,80,12,(a,b)=>side(lerp(A,D,s>0?a:1-a),b))
+ patch(body,26,16,(a,b)=>side(lerp(lerp(C,D,pillarStart*(1-b)),D,a),b))
+ for(let [l,r,d] of [[A,B,.032],[B,C,.023],[C,D,sedan?.043:.039]])tube(body,d,Array.from({length:14},(_,j)=>cabin(lerp(l,r,j/13),s)))
  let pillar=sedan?.09:.38
- tube(black,.039,[side(pillar,0),side(pillar+.032,.5),side(pillar+.07,1)])
- tube(sedan?silver:black,.014,[sill(A),sill(0),sill(D)])
+ tube(black,.038,[side(pillar,0),side(pillar+.032,.5),side(pillar+.07,1)])
+ let pts=Array.from({length:22},(_,j)=>{let t=j/21;return side(lerp(C,D,pillarStart*(1-t)),t)})
+ tube(sedan?silver:black,.012,pts)
+ tube(sedan?silver:black,.012,[sill(A),sill(0),sill(D)])
  for(let q of sedan?[A+.12,pillar,.95]:[A+.17,.84]){
  let pts=Array.from({length:12},(_,j)=>{let v=belt(q-.045*j/11,1-j/12);v[0]*=s*1.003;return v})
  tube(seam,.005,pts)}
@@ -250,43 +276,63 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  let H=top(-L),Y=top(L),fw=waist(-L)*.941
  for(let s of [-1,1]){
  let x=s*fw
- // headlight housings, lens modules and signature running lamps
- let up=[.04,.089,.067,.017,.043,.116][i],low=H-.146
- if(i===2){
-  tube(silver,.016,[[x*.41,H-.045,-L-.055],[x*.89,H-.041,-L-.038],[s*(W-.078),H-.056,-L+.102]])
-  tube(white,.012,[[x*.52,H-.212,-L-.076],[x*.86,H-.197,-L-.072],[x*.95,H-.129,-L-.06]])
- }
- if(i===3){
-  tube(black,.042,[[x*.88,H-.14,-L-.018],[x*.89,.496,-L-.019],[x*.807,.334,-L-.039]])
-  tube(white,.011,[[x*.88,H-.14,-L-.058],[x*.89,.498,-L-.061],[x*.812,.33,-L-.084]])
- }
- if(mid){
- patch(black,8,12,(a,b)=>[s*(W-.068+.029*a),.48+.11*b+.149*a,-L+.09+.437*a])
- tube(white,.016,[[x*.894,H-.113,-L-.064],[s*(W-.027),.621,-L+.198],[s*(W-.019),.728,-L+.507]])
- }
- let head=(t,d)=>[x*(.532+.441*t),low+up*(t-.5)+d,-L-.029+.023*t*t]
- tube(black,sedan?.076:.061,[head(0,0),head(.52,0),head(1,0)])
- tube(white,.012,[head(0,.035),head(.19,.022),head(.65,.027),head(1,.042)])
- for(let k=0;k<2;k++){
- let [X,h,z]=head(.27+k*.373,0)
- disc(root,silver,X,h,z-.061,.037,.014,'z');disc(root,glass,X,h,z-.071,.028,.009,'z')
- annulus(root,white,X,h,z-.079,.025,.004,'z')
- }
- if(i===0||i===4)for(let k=0;k<(i?2:3);k++)tube(white,.008,[[x*(.55+.091*k),low-.034,-L-.11],[x*(.599+.091*k),low+.013,-L-.11]])
+ // Model-specific headlamp outlines in coordinates local to each corner.
+ const headShape=[
+ [[.46,-.095],[.96,-.054],[.94,-.173],[.53,-.202]],
+ [[.47,-.21],[.96,-.036],[.87,-.189],[.54,-.268]],
+ [[.49,-.079],[.978,-.032],[.957,-.212],[.57,-.247]],
+ [[.443,-.087],[.99,-.066],[.913,-.205],[.534,-.17]],
+ [[.448,-.114],[.976,-.048],[.94,-.178],[.49,-.22]],
+ [[.49,-.128],[1.04,.054],[.974,-.096],[.66,-.199]]
+ ][i]
+ const pt=(u,v,z=.042)=>{
+ const [a,b,c,d]=headShape,interp=k=>lerp(lerp(a[k],b[k],u),lerp(d[k],c[k],u),v)
+ return [x*interp(0),H+interp(1),-L-z+u*u*(mid?.12:.021)]}
+ patch(black,16,8,(u,v)=>pt(u,v))
+ const line=(coords,m=white,r=.009)=>tube(m,r,coords.map(([u,v])=>pt(u,v,.072)))
+ line([[0,0],[.5,0],[1,0],[1,1],[.5,1],[0,1],[0,0]],seam,.013)
+ if(i===0)for(let j=0;j<3;j++)line([[.09+j*.122,.21],[.19+j*.122,.8]],white,.012)
+ if(i===1)line([[.02,.4],[.49,.18],[.955,.099],[.88,.82]])
+ if(i===2)line([[.04,.18],[.16,.895],[.72,.905],[.967,.74]])
+ if(i===3)line([[.033,.824],[.731,.805],[.864,.328],[.97,.292]])
+ if(i===4)for(let j=0;j<2;j++)line([[.17+j*.439,.164],[.184+j*.439,.842],[.411+j*.439,.765]],white,.013)
+ if(mid)line([[.099,.41],[.65,.14],[.946,.156],[.834,.81]])
+ for(let j=0;j<2;j++){
+ let [X,h,z]=pt((i===0?.58:.281)+j*(i===0?.238:.37),.515,.062)
+ disc(root,silver,X,h,z,.033,.014,'z');disc(root,glass,X,h,z-.01,.028,.009,'z')
+ annulus(root,i===2?white:alloy,X,h,z-.016,.024,.003,'z')}
  if(i===4){
  let q=s*.192
  let outline=[[q-.139,.324],[q-.144,.673],[q-.08,.724],[q+.132,.705],[q+.15,.324],[q,.297],[q-.139,.324]]
  tube(silver,.014,outline.map(([X,y])=>[X,y,-L-.05]))
  put(black,q,.504,-L-.02,.292,.401,.048)
  for(let j=-2;j<=2;j++)put(0x313338,q+j*.052,.5,-L-.052,.016,.344,.01)
- }else{
- let tall=i===1||i===0
- fascia(s,black,H-(tall?.241:.165),tall?.323:.193,tall?.34:.296,mid?.17:.417,-L-.016,.014)
- for(let j=0;j<(tall?6:3);j++)put(sedan?silver:0x333943,s*.157,H-.11-j*.038,-L-.025,.306,.008,.012)
+ }else if(!mid){
+ let g=[
+ [[0,.072],[.407,.083],[.396,.192],[.32,.344],[0,.344]],
+ [[0,.089],[.405,.081],[.297,.247],[.356,.524],[0,.524]],
+ [[0,.068],[.381,.079],[.29,.238],[.206,.264],[0,.264]],
+ [[0,.048],[.411,.087],[.314,.189],[.183,.217],[0,.217]]
+ ][i]
+ let grillePt=(a,z)=>[s*a[0],H-a[1],-L-z]
+ for(let n=1;n<4;n++)patch(black,12,5,(t,u)=>grillePt(g[0].map((v,k)=>lerp(v,lerp(g[n][k],g[n+1][k],u),t)),.031))
+ for(let n=0;n<4;n++)tube(i===2||i===1?silver:black,i===1?.023:.011,[grillePt(g[n],.044),grillePt(g[n+1],.044)])
+ let count=sedan?3:6
+ for(let j=0;j<count;j++){
+ let w=lerp(.357,i===2?.268:.286,j/count)
+ put(i===2?silver:0x252c34,s*w/2,H-.105-j*(sedan?.039:.04),-L-.039,w,.009,.009)
  }
- fascia(s,black,.284,.132,.54,.423,-L-.019)
+ if(i===0||i===3)for(let j=0;j<12;j++)put(0x333944,s*(.014+j*.025),H-(sedan?.133:.21),-L-.042,.005,sedan?.106:.213,.006)
+ }
+ if(mid||i===4||i===0){
+ let h=mid?.348:.414
+ patch(black,18,6,(a,b)=>[s*lerp(.39,.852,a),lerp(.183,h+(mid?.012:.079)*a,b),-L-.056+.036*a])
+ for(let n=0;n<4;n++)tube(0x282f36,.009,[[s*.462,.211+n*.036,-L-.066],[s*.815,.225+n*.04,-L-.04]])
+ }else{
  put(black,s*fw*.815,.314,-L-.024,.211,.147,.062)
  put(sedan?white:0x313844,s*fw*.814,.312,-L-.061,.133,.021,.014)
+ }
+ fascia(s,black,.284,.132,.54,.423,-L-.019)
  if(front)put(black,s*fw*.53,.161,-L-.034,fw,.053,.165+front*.064)
  if(front===2)put(black,s*fw,.216,-L,.037,.139,.226)
  if(i===1){
@@ -299,11 +345,18 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  put(black,s*.402,Y-.18,L+.009,.804,.295,.035)
  for(let j=0;j<3;j++)put(red,s*(.429+.128*j),Y-.18,L+.036,.071,.216,.023).rotation.z=-s*.13
  }else{
- let start=i===3?0:.298
- let rearLamp=t=>[s*lerp(start,fw*.977,t),Y-.141+(i===2?.032:-.029)*t,L+.019]
- tube(black,.068,[rearLamp(0),rearLamp(.6),rearLamp(1)])
- for(let n=0;n<2;n++)tube(red,.014,[rearLamp(0),rearLamp(.63),rearLamp(1)]).position.set(0,.022-n*.049,.061)
- if(i===2||mid)put(red,x*.923,Y-.211,L+.074,.069,.172,.022).rotation.z=s*.18
+ let paths={
+ 2:[[.413,.145],[.623,.122],[fw,.096],[fw*.97,.239],[.64,.255]],
+ 3:[[0,.168],[.312,.161],[.597,.125],[fw,.118]],
+ 4:[[.305,.139],[.478,.131],[fw,.086],[fw*.96,.147],[.554,.224]],
+ 5:[[.373,.139],[.497,.092],[fw,.116],[.731,.224],[.469,.211],[.373,.139]]
+ }
+ let lampPath=paths[i].map(([u,v])=>[s*u,Y-v,L+.023])
+ tube(black,i===3?.054:.061,lampPath)
+ tube(red,.016,lampPath).position.z=.057
+ if(i===3)for(let n=0;n<8;n++)put(red,s*(.481+n*.039),Y-.176,L+.06,.018,.062,.015).rotation.z=-s*.45
+ if(mid)put(black,s*.556,Y-.315,L+.014,.455,.099,.049)
+ if(i===2)put(red,x*.923,Y-.211,L+.074,.069,.172,.022).rotation.z=s*.18
  }
  if(mid)tube(black,.05,[[s*W,.825,.81],[s*W,.661,.663],[s*.99,.3,.47]])
  for(let j=0;j<(exhaust===2||(!sedan&&i!==0)?2:1);j++){
@@ -339,24 +392,21 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  // Shoulder folds, rocker trim, hood shut lines and wraparound lighting.
  for(let s of [-1,1]){
  const profile=(a,b,n,fn)=>Array.from({length:n},(_,j)=>fn(lerp(a,b,j/(n-1))))
- tube(body,.021,profile(-L+.16,L-.12,52,z=>[s*waist(z)*.987,top(z)-.105,z]))
+ tube(body,.009,profile(-L+.16,L-.12,52,z=>[s*waist(z)*.987,top(z)-.105,z]))
  tube(seam,.004,profile(-L+.029,A,20,z=>lid(z,s*.683)))
  tube(sedan?silver:black,.011,profile(A,D,36,z=>[s*W*.938,top(z)-.008,z]))
- tube(body,.036,profile(A,D,48,z=>[s*W*.944,top(z)-.035,z]))
+ tube(body,.018,profile(A,D,48,z=>[s*W*.944,top(z)-.035,z]))
  tube(black,.007,profile(-.8,.84,20,z=>[s*waist(z)*.984,.267,z]))
- tube(body,.025,profile(-.8,.84,20,z=>[s*waist(z)*.983,.287,z]))
+ tube(body,.01,profile(-.8,.84,20,z=>[s*waist(z)*.983,.287,z]))
  tube(black,.009,profile(.15,.61,12,y=>[s*(W-.06),y,L-.028]))
- let edge=fw*.936
- tube(black,.049,[[s*edge,H-.132,-L-.021],[s*(fw+.013),H-.11,-L+.01],[s*(W-.056),H-.059,-L+.195]])
- tube(white,.012,[[s*fw*.527,H-.114,-L-.103],[s*edge,H-.085,-L-.08],[s*(fw+.036),H-.075,-L+.02],[s*(W-.028),H-.057,-L+.196]])
  tube(black,.016,[[s*.14,.419,-L-.018],[s*.514,.409,-L-.016],[s*fw,.451,-L-.012],[s*(W-.047),.456,-L+.142]])
- tube(body,.031,[[0,.451,-L-.011],[s*.54,.445,-L],[s*fw,.48,-L],[s*(W-.028),.492,-L+.217]])
+ tube(body,.012,[[0,.451,-L-.011],[s*.54,.445,-L],[s*fw,.48,-L],[s*(W-.028),.492,-L+.217]])
  tube(red,.014,[[s*fw*.90,Y-.137,L+.055],[s*fw,Y-.135,L+.02],[s*(W-.061),Y-.126,L-.151]])
- tube(body,.036,[[0,Y-.02,L],[s*.556,Y-.018,L],[s*fw,Y-.063,L-.021]])
+ tube(body,.019,[[0,Y-.02,L],[s*.556,Y-.018,L],[s*fw,Y-.063,L-.021]])
  tube(black,.009,[[0,.371,L+.019],[s*.515,.392,L+.019],[s*fw,.448,L+.017],[s*(W-.02),.451,L-.2]])
- tube(body,.04,[[0,.324,L],[s*.52,.349,L],[s*fw,.397,L]])
+ tube(body,.018,[[0,.324,L],[s*.52,.349,L],[s*fw,.397,L]])
  if(sedan){
- tube(silver,.013,[[0,H-.252,-L-.049],[s*.268,H-.238,-L-.049],[s*.427,H-.069,-L-.05]])
+ if(i===2)tube(silver,.013,[[0,H-.252,-L-.049],[s*.268,H-.238,-L-.049],[s*.427,H-.069,-L-.05]])
  put(black,s*.459,.506,L+.022,.017,.207,.016)
  }
  put(red,s*.674,.399,L+.044,.153,.027,.016)
@@ -380,13 +430,40 @@ function buildCar(p,i,paint,kit,levels,detail=true){
  let t=smooth((Math.abs(v.z)-L+.56)/.56)
  if(!t)continue
  let lateral=Math.abs(v.x/W),nose=v.z<0
- let backset=(nose?(mid?.37:.224):.17)*lateral**2.7+.076*smooth((.32-v.y)/.16)+.044*smooth((v.y-.61)/.29)
+ let backset=(nose?[.188,.236,.141,.214,.236,.382][i]:[.151,.138,.119,.144,.177,.228][i])*lateral**2.65+.076*smooth((.32-v.y)/.16)+.044*smooth((v.y-.61)/.29)
  v.z-=Math.sign(v.z)*backset*t
- v.y-=t*(nose?(mid?.115:.041):.02)*smooth((v.y-.485)/.32)
+ v.y-=t*(nose?[.03,.064,.029,.052,.056,.104][i]:.02)*smooth((v.y-.485)/.32)
  v.applyMatrix4(inv);pos.setXYZ(j,v.x,v.y,v.z)
  }
  o.geometry.computeVertexNormals()
  })
+
+  // Combine static surfaces per material, retaining four independently moving wheels.
+ function batchSurfaces(parent){
+ const buckets=new Map()
+ for(let o of parent.children){
+ if(!o.isMesh||o.material.transparent||o.material.map)continue
+ if(!buckets.has(o.material))buckets.set(o.material,[])
+ buckets.get(o.material).push(o)
+ }
+ for(let [mat,list] of buckets){
+ if(list.length<2)continue
+ let total=list.reduce((n,o)=>n+o.geometry.attributes.position.count,0)
+ let xyz=new Float32Array(total*3),norm=new Float32Array(total*3),ind=[],offset=0
+ for(let o of list){
+ o.updateMatrix()
+ let geo=o.geometry===cube?cube.clone():o.geometry
+ geo.applyMatrix4(o.matrix)
+ xyz.set(geo.attributes.position.array,offset*3);norm.set(geo.attributes.normal.array,offset*3)
+ if(geo.index)for(let j of geo.index.array)ind.push(offset+j)
+ else for(let j=0;j<geo.attributes.position.count;j++)ind.push(offset+j)
+ offset+=geo.attributes.position.count;parent.remove(o);geo.dispose()
+ }
+ let geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.BufferAttribute(xyz,3));geo.setAttribute('normal',new T.BufferAttribute(norm,3));geo.setIndex(ind);mesh(geo,mat,parent)
+ }
+ }
+ batchSurfaces(root);p.wheels.forEach(batchSurfaces)
 
  root.traverse(o=>{if(o.isMesh&&!o.material.transparent)o.castShadow=true})
 }
@@ -394,18 +471,33 @@ const bots=fleet.map((m,i)=>{let p=new T.Group();S.add(p);buildCar(p,i,m.color,[
 
 function place(p,d,x,a=0){p.position.copy(at(d,x));p.rotation.y=yaw(d)-a}
 let save={cash:600,levels:[[0,0,0],[0,0,0]],owned:false,best:null};try{Object.assign(save,JSON.parse(localStorage.apex1))}catch{}
-let id=0,lv,keys={},state=0,d,x,v,a,time,boost,view=0,audio,osc,gain,mute=false,rank,steer,sim,hit
+let id=order[0],lv,keys={},state=0,d,x,v,a,time,boost,view=0,audio,osc,gain,mute=false,rank,steer,sim,hit
 let rotation=2.34,shock=0,side=0,spin=0
 $('rotL').onclick=()=>rotation-=pi/6;$('rotR').onclick=()=>rotation+=pi/6
 let fields=['quality','difficulty','layout','sens','camera','shake','vol','paint','mode','sky']
 function updateOptions(){
 let o={}
+for(let f of fields)if($(f).tagName==='SELECT'&&$(f).selectedIndex<0)$(f).selectedIndex=0
 for(let f of fields)o[f]=f==='shake'?$(f).checked:$(f).value
 try{localStorage.apexOptions=JSON.stringify(o)}catch{}
 $('binding').textContent=['W A S D　 /　 ↑ ← ↓ →','↑ ← ↓ →','I J K L'][$('layout').selectedIndex]
 r.setPixelRatio([.7,1,Math.min(1.5,Math.max(1.25,devicePixelRatio))][$('quality').selectedIndex]);onresize();weather()
 }
-try{let o=JSON.parse(localStorage.apexOptions||'{}');for(let f of fields)if(f in o)$(f)[f==='shake'?'checked':'value']=o[f]}catch{}
+
+// The old bilingual garage persisted translated text instead of option IDs.
+const legacy={quality:['اقتصادی','استاندارد','بالا'],difficulty:['آسان','متوسط','سخت'],camera:['تعقیبی','نزدیک سقف','دور'],layout:['WASD + جهت‌ها','فقط جهت‌ها','IJKL'],sky:['غروب','روز','باران','شب']}
+try{
+ const prefs=JSON.parse(localStorage.apexOptions||'{}')
+ for(let f of fields){
+  const el=$(f),saved=prefs[f]
+  if(el.tagName==='SELECT'){
+   let ix=Array.from(el.options).findIndex(o=>o.value===saved)
+   if(ix<0)ix=legacy[f]?.indexOf(saved)??-1
+   if(ix>=0&&ix<el.length)el.selectedIndex=ix
+   else if(el.selectedIndex<0)el.selectedIndex=el.querySelector('option[selected]')?.index??0
+  }else if(saved!=null)el[f==='shake'?'checked':'value']=saved
+ }
+}catch{}
 for(let f of fields)$(f).addEventListener('change',updateOptions)
 updateOptions()
 function impact(force,dir){
@@ -452,7 +544,7 @@ function fit(){let m=tuning(id);return [m.acc,m.grip,m.brakes]}
 function chart(){
  let spec=i=>{let m=tuning(i),a=m.acc-.65,b=a/(m.top/3.6)**2;return [m.hp,m.top,Math.atanh(27.778*Math.sqrt(b/a))/Math.sqrt(a*b),m.grip*80,m.brakes]}
  let values=spec(id),compare=pin===null?null:spec(pin)
- $('origin').textContent=fleet[id].country+'   /   '+fleet[id].drive+'   /   '+(save.cars[id]?'OWNED':fleet[id].cost+' CR')
+ $('origin').textContent=fleet[id].country+'   /   '+fleet[id].drive+'   /   '+(fleet[id].cost?fleet[id].cost+' CR':'FREE')+(save.cars[id]?'   •   OWNED':'')
  $('pin').textContent=compare?'Clear comparison':'Pin to compare'
  $('ref').textContent=compare?'vs '+fleet[pin].name:'In-game ratings'
  $('graphs').innerHTML=values.map((n,j)=>{
@@ -496,7 +588,7 @@ function dash(){
 let swap=0,showroom=false,zoom=1,night=false
 function choose(dir){zoom=1;
  if(state)return
- id=(id+dir+fleet.length)%fleet.length
+ id=order[(order.indexOf(id)+dir+order.length)%order.length]
  $('paint').value=save.colors[id];rotation=2.38;swap=dir;garage()
 }
 $('prev').onclick=()=>choose(-1);$('next').onclick=()=>choose(1)
@@ -616,7 +708,7 @@ try{localStorage.apex1=JSON.stringify(save)}catch{}
 lv=save.levels[id];buildCar(me,id,save.colors[id],save.kits[id],lv,true);work();chart()
  flares.forEach(o=>o.position.z=fleet[id].length/2+.16);redraw++
 $('stats').innerHTML='<b>'+save.cash+' CR</b>　 PB　'+(save.best?save.best.toFixed(2)+' s':'—'); $('result').textContent=msg;$('nameplate').textContent=fleet[id].name;
-$('counter').textContent='0'+(id+1)+' / 06'
+$('counter').textContent='0'+(order.indexOf(id)+1)+' / 06'
 $('soloName').textContent='Drift practice • Solo'
 $('light').title='Lighting';$('show').title='Auto orbit'
 $('paint').value=save.colors[id];let lock=!save.cars[id];$('go').textContent=lock?'Buy • '+fleet[id].cost+' CR':'Start race →';$('go').disabled=lock&&save.cash<fleet[id].cost
@@ -633,8 +725,9 @@ $('menu').onlostpointercapture=()=>drag=null
 function home(msg){flares.forEach(o=>o.visible=false);cam.fov=60;studio.add(me);state=0;$('menu').hidden=false;$('hud').hidden=$('pad').hidden=true;garage(msg)}
 function start(){
 if(!save.cars[id]){if(save.cash>=fleet[id].cost){save.cash-=fleet[id].cost;save.cars[id]=true;garage()}return}
-if(!audio&&window.AudioContext){audio=new AudioContext;osc=audio.createOscillator();osc.type='triangle';gain=audio.createGain();gain.gain.value=0;osc.connect(gain).connect(audio.destination);osc.start()}
-resetDrive();active=spent=false;peak=split=until=0;S.add(me);view=$("camera").selectedIndex;keys={};side=shock=spin=0;audio?.resume();state=1;d=v=a=steer=hit=0;x=-2;time=-3;boost=100;rank=4;sim=$('mode').selectedIndex
+updateOptions()
+try{if(!audio&&window.AudioContext){audio=new AudioContext;osc=audio.createOscillator();osc.type='triangle';gain=audio.createGain();gain.gain.value=0;osc.connect(gain).connect(audio.destination);osc.start()}}catch{audio=null}
+resetDrive();active=spent=false;peak=split=until=0;S.add(me);view=$("camera").selectedIndex;keys={};side=shock=spin=0;audio?.resume().catch(()=>{});last=performance.now();state=1;d=v=a=steer=hit=0;x=-2;time=-3;boost=100;rank=4;sim=$('mode').selectedIndex
 bots.forEach((b,i)=>{b.d=[7,14,21,245,650,1020][i];b.x=i%2?-2.4:2.4;b.side=0;b.lane=b.x;b.v=0;b.visible=!solo})
 $('menu').hidden=true;$('hud').hidden=false;$('pad').hidden=!matchMedia('(pointer:coarse)').matches
 }
@@ -681,7 +774,8 @@ if(d>=L+15){let cash=solo?0:[0,1200,900,650,400][rank];if(!solo&&time<55)cash+=3
 }
 let prevFrame='',last=performance.now()
 function frame(now){
-let dt=Math.min(.1,(now-last)/1000);last=now
+let elapsed=Math.max(0,(now-last)/1000),dt=Math.min(.2,elapsed);last=now
+if(state===1&&time<0)time=Math.min(-dt,time+elapsed-dt)
 if(state===1)for(let t=dt;t>0&&state===1;t-=.012)step(Math.min(t,.012))
 if(!state){for(let w of me.wheels)w.rotation.set(0,0,0);if(me.parent!==studio)studio.add(me);if(showroom&&!drag)rotation+=dt*.43
  swap*=Math.exp(-dt*9);if(Math.abs(swap)<.001)swap=0
