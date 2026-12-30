@@ -94,9 +94,9 @@ header strong{font-size:clamp(17px,2.25vw,36px)}
 @media(max-height:730px){#summary{padding:13px}#summary h1{font-size:34px}#summary h2{font-size:21px}#summary .driver{padding:4px}}
 @media(max-width:900px){#summary{width:48vw}header{flex-wrap:wrap}#menu main{margin-top:98px}footer{gap:3px}#events .cup{padding-top:75px}}
 #outlet button{float:none;display:block;margin:9px 0;width:100%}#outlet input{width:100%;height:65px}#outlet::backdrop{backdrop-filter:none;background:#05091344}#outlet{margin:auto auto auto 4%;width:24vw}
-</style><dialog id="outlet"></dialog><aside id="city" hidden><canvas id="gps" width="218" height="218"></canvas><div id="nav"></div></aside>
+#gps{pointer-events:auto;cursor:crosshair}#city{z-index:2}</style><dialog id="outlet"></dialog><aside id="city" hidden><canvas id="gps" width="218" height="218"></canvas><div id="nav"></div></aside>
 <section id="menu"><header><strong>APEX <em>COAST</em></strong><button id="italia" disabled>458 Italia</button><button id="featured" disabled>Loading GLB…</button><button id="modelButton">3D Models</button><div id="stats"></div><button onclick="$('help').showModal()">Guide</button><button onclick="$('prefs').showModal()">⚙ Settings</button></header>
-<main><small>APEX　 /　 MOTOR CLUB　 /　 10</small><h1 id="nameplate">Ford Mustang GT</h1><div id="modelDetails"></div><div id="result"></div>
+<main><small>APEX　 /　 MOTOR CLUB　 /　 11</small><h1 id="nameplate">Ford Mustang GT</h1><div id="modelDetails"></div><div id="result"></div>
 <div class="row"><button id="prev" aria-label="Previous car">❮</button><strong id="counter"></strong><button id="next" aria-label="Next car">❯</button><input title="Paint" type="color" id="paint" value="#eb4822"></div>
 <div id="ratings"><div id="origin"></div><div id="graphs"></div><div id="compare"><button id="pin"></button><span id="ref"></span></div></div><div id="regular"><div id="eventSetup"><button id="tour">Championships</button><select id="field" aria-label="Total cars including you"><option value="2">2 cars</option><option value="3">3 cars</option><option value="4">4 cars</option><option value="5">5 cars</option><option value="6">6 cars</option></select></div><label id="event"><span id="soloName">Drift practice • Solo</span><input type="checkbox" id="solo"></label><div class="row"><select id="mode"><option>Arcade</option><option>Simulation</option></select><select id="sky"><option>Sunset</option><option>Day</option><option>Rain</option><option>Night</option></select></div>
 <div dir="ltr" class="row">Upgrades<small>STAGE  /  03</small></div><div id="shop"></div><button class="repair"></button><button id="custom" onclick="workshop(true)">Customize car</button><button id="go"></button>
@@ -117,7 +117,7 @@ header strong{font-size:clamp(17px,2.25vw,36px)}
 <input type="file" id="file" accept=".glb"><p>For paint, name the material CarPaint. For spinning wheels, use centered groups WheelFrontL, WheelFrontR, WheelRearL, WheelRearR. Custom imports keep performance upgrades and use their own bodywork. The featured Concept GT uses its built-in model.</p>
 <button id="removeModel">Restore original</button><br><hr>
 <small>ASSETS • Asphalt 02 by Poly Haven (CC0) • MODEL CREDITS</small><p><a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6">Ferrari 458 Italia</a> by vicent091036 via <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf">Three.js</a> • <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Mesh simplified and quantized, textures removed, materials and wheel rig adapted. No affiliation with Ferrari.</p><p>Concept GT uses <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a> by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Based on Unity Fan’s original model. Geometry simplified and quantized, logo textures omitted, materials and wheel rig adapted for racing. No endorsement implied.</p></dialog>
-<dialog id="help" dir="ltr"><button onclick="this.parentNode.close()">Close ×</button><h2>Driving guide</h2><p>Free roam • Damage is off until a race begins. Use C for camera, E near a marker, S to reverse, Esc for garage. Damage reduces acceleration, braking and grip. Repair in the garage or after finishing.</p><p>Use Select championship to choose a cup or Quick race. Select 2–6 cars, including your own. Solo drift disables opponents and traffic.</p>
+<dialog id="help" dir="ltr"><button onclick="this.parentNode.close()">Close ×</button><h2>Driving guide</h2><p>Free roam • N opens the metro map. Click to set a destination. Gold bridges have ramps at both ends. Explore the alleys off the main roads. Damage is off until a race begins. Use C for camera, E near a marker, S to reverse, Esc for garage. Damage reduces acceleration, braking and grip. Repair in the garage or after finishing.</p><p>Use Select championship to choose a cup or Quick race. Select 2–6 cars, including your own. Solo drift disables opponents and traffic.</p>
 <p>Beat your rivals in one lap. Traffic does not count. Arcade adds steering assistance. Brake early on wet roads.</p>
 <b id="binding"></b><p>Accelerate, left, brake and right, in that order.</p>
 <div>Space · Handbrake<br>Shift + throttle · Nitrous<br>C · Camera / M · Sound<br>P · Pause / R · Restart<br>Esc · Return to garage<p>Steer above 33 km/h and tap Space. Release and countersteer to exit. Chain slides for multipliers and nitrous. Hit throttle in the last 0.36 s for a fast launch. Scroll to zoom in the garage.</p></div>
@@ -1470,18 +1470,136 @@ const harborRoutes=[
  return line
 })
 const places=[[-174,120,'Garage','G'],[-222,-82,'Paint shop','P'],[82,-88,'Tuning','T'],[102,235,'Repair','R'],[-90,-115,'Midtown sprint','1'],[193,-185,'Pier speed run','2'],[-44,115,'Street race','3']]
+places.push([0,-480,'Northgate climb','4'],[480,0,'Eastlink express','5'],[0,1060,'Marina garage','G'],[-1060,0,'Westport paint','P'],[1060,0,'East tuning','T'],[0,-1060,'North repair','R'])
 const heightAt=(u,w)=>8*Math.sin((u+50)/113)-5.3*Math.sin(w/91)+2.1*Math.cos((u+w)/48)+1.1*Math.sin((w-u)/32)
-const streets=[]
+// New Harbor coordinates are metres. Keep the old centre and its saved activities.
+const cityLimit=1200,flyovers=[],loops=[0,1],blocks=new Map(),roadBins=new Map(),cityTiles=[]
+let deck=null,wideMap=false,atlas,citySky,waypoint=null
+function addStreet(points,closed=false){
+ let line=new T.CatmullRomCurve3(points.map(([u,w])=>new V(u,0,w)),closed)
+ line.arcLengthDivisions=1600
+ if(closed)loops.push(harborRoutes.length)
+ harborRoutes.push(line)
+}
+function rotateBlock(i,u,w){return [[u,w],[-w,u],[-u,-w],[w,-u]][i]}
+for(let size of [480,760,1060]){
+ let shape=[]
+ for(let i=0;i<4;i++)for(let [u,w] of [[-size+140,-size+24],[-size*.43,-size-18],[0,-size],[size*.5,-size+22],[size-90,-size+32],[size-34,-size+90]])shape.push(rotateBlock(i,u,w))
+ addStreet(shape,true)
+}
+const entrances=[[-42,-230],[242,-61],[2,190],[-222,-82]]
+for(let i=0;i<4;i++){
+ let rot=(u,w)=>rotateBlock(i,u,w)
+ addStreet([entrances[i],rot(36,-335),rot(-60,-410),rot(0,-480)])
+ for(let sign of [-1,1]){
+ let k=sign<0?-.43:.5,b=sign<0?-18:22
+ for(let [a,z,move] of [[480,760,0],[760,1060,80]]){
+ let k1=k*a+move*sign,k2=k*z+(move?0:80*sign)
+ addStreet([rot(k1,-a+b),rot(k1+sign*35,-a-110),rot(k2-sign*45,-z+85),rot(k2,-z+b)])
+ }
+ }
+ // Continuous elevated radial crossing the middle beltway at grade separation.
+ let [ux,uz]=rot(0,-1)
+ flyovers.push({ux,uz,name:['Northgate','Eastlink','Marina','Westport'][i]})
+ addStreet([rot(0,-480),rot(0,-760),rot(0,-1060)])
+}
+function along(b,u,w){return u*b.ux+w*b.uz}
+function across(b,u,w){return w*b.ux-u*b.uz}
+function rise(t){
+ let f=Math.max(0,Math.min(1,(Math.min(t-516,1024-t))/184))
+ return 11*f*f*(3-2*f)
+}
+function spanAt(u,w,r=8){
+ return flyovers.find(b=>Math.abs(across(b,u,w))<r&&along(b,u,w)>516&&along(b,u,w)<1024)
+}
+function level(u,w,b=deck){return heightAt(u,w)+(b?rise(along(b,u,w)):0)}
+function district(u,w){
+ if(Math.max(Math.abs(u),Math.abs(w))<270)return 'OLD HARBOR'
+ if(w< -510)return u< -380?'NORTH HILLS':u>360?'TECH PARK':'NORTHGATE'
+ if(w>520)return u< -400?'WEST DOCKS':u>450?'SOUTH BANK':'MARINA'
+ return u< -500?'WESTPORT':u>500?'EAST HEIGHTS':'MIDTOWN'
+}
+function bin(u,w){return Math.floor(u/48)*1000+Math.floor(w/48)}
+function indexNear(map,u,w,item){
+ let n=bin(u,w)
+ for(let offset of [-1000,0,1000])for(let j=-1;j<=1;j++){
+ let key=n+offset+j
+ if(!map.has(key))map.set(key,[])
+ map.get(key).push(item)
+ }
+}
+function solid(u,w,width,length,angle=0){
+ indexNear(blocks,u,w,[u,w,width/2,length/2,Math.cos(angle),Math.sin(angle)])
+}
+function obstructed(u,w,pad){
+ for(let [a,b,h,l,c,s] of blocks.get(bin(u,w))||[]){
+ let dx=u-a,dz=w-b
+ if(Math.abs(dx*c-dz*s)<h+pad&&Math.abs(dx*s+dz*c)<l+pad)return true
+ }
+ return false
+}
+function allowed(u,w){
+ if(Math.max(Math.abs(u),Math.abs(w))>cityLimit-3)return false
+ if(deck)return Math.abs(across(deck,u,w))<6.45
+ let b=spanAt(u,w)
+ if(b&&rise(along(b,u,w))>.08&&rise(along(b,u,w))<4.3)return false
+ for(let k of [-1.32,0,1.32])if(obstructed(u-k*Math.sin(heading),w-k*Math.cos(heading),1.04))return false
+ return true
+}
+function bridges(batch){
+ let pillars=[],lights=[],frames=[]
+ for(let b of flyovers){
+ let point=(t,r,h)=>{let u=b.ux*t-b.uz*r,w=b.uz*t+b.ux*r;return [u,level(u,w,b)+h,w]}
+ function band(r1,y1,r2,y2,color,step=2,dash=false){
+ let xyz=[],idx=[]
+ for(let t=516;t<1024;t+=step){
+ let n=xyz.length/3,end=Math.min(1024,t+(dash?step*.51:step))
+ for(let q of [t,end])xyz.push(...point(q,r1,y1),...point(q,r2,y2))
+ idx.push(n,n+1,n+2,n+1,n+3,n+2)
+ }
+ let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));geo.setIndex(idx);geo.computeVertexNormals()
+ let m=mesh(geo,new T.MeshStandardMaterial({color,side:T.DoubleSide}),town)
+ m.receiveShadow=true;m.castShadow=!dash
+ }
+ band(-8,.035,8,.035,0x454b54)
+ band(-8,-.76,8,-.76,0x50555c)
+ for(let s of [-1,1]){
+ band(s*7.62,-.82,s*7.62,1.05,0xabb3b5)
+ band(s*7.62,1.05,s*8,1.05,0xe3e5e3)
+ band(s*8,1.05,s*8,-.82,0x65717e)
+ band(s*6.96,.066,s*7.15,.066,0xf3eee1)
+ band(s*.09,.066,s*.23,.066,0xffbd3e)
+ band(s*3.5,.066,s*3.67,.066,0xffffff,8,true)
+ band(s*7.59,.57,s*7.59,.7,0xffa42b,5,true)
+ for(let t=536;t<1020;t+=32){
+ let [u,y,w]=point(t,7.8*s,0)
+ frames.push([u,y+3.6,w,.14,7.2,.14])
+ lights.push([u,y+7.22,w,.54,.25,.54])
+ }
+ }
+ for(let t=540;t<1016;t+=22){
+ if(Math.abs(t-760)<19)continue
+ for(let s of [-1,1]){
+ let [u,y,w]=point(t,s*5,0),h=rise(t)
+ pillars.push([u,y-h/2-.52,w,2.1,h+.42,2.1]);solid(u,w,2.1,2.1)
+ }
+ }
+ }
+ batch(pillars,new T.MeshStandardMaterial({color:0x909aa5}))
+ batch(frames,new T.MeshStandardMaterial({color:0x303946}))
+ batch(lights,new T.MeshBasicMaterial({color:0xffecae}))
+}
+
 for(let route of harborRoutes){
  let pts=route.getSpacedPoints(Math.ceil(route.getLength()/3))
  for(let j=1;j<pts.length;j++){
  let p=pts[j-1],q=pts[j],l=p.distanceTo(q)
- streets.push([p.x,p.z,(q.x-p.x)/l,(q.z-p.z)/l,l])
+ indexNear(roadBins,p.x,p.z,[p.x,p.z,(q.x-p.x)/l,(q.z-p.z)/l,l])
  }
 }
 function nearestStreet(u,w){
  let best=Infinity,bx,bz,fx,fz
- for(let s of streets){
+ for(let s of roadBins.get(bin(u,w))||[]){
  let dx=u-s[0],dz=w-s[1]
  if(dx*dx+dz*dz>best+6*Math.sqrt(best)+10)continue
  let t=clamp(dx*s[2]+dz*s[3],0,s[4]),xx=dx-s[2]*t,zz=dz-s[3]*t
@@ -1505,23 +1623,27 @@ function roadLines(c,width,color,offset=0,dash=[]){
 }
 function buildCity(){
  town=new T.Scene();town.environment=env;town.fog=new T.FogExp2(0xc5d8e6,.0044)
- let sky=dome.clone();sky.material=dome.material.clone()
+ let sky=citySky=dome.clone();sky.material=dome.material.clone()
  sky.material.uniforms.low.value.set(0xffe2be);sky.material.uniforms.high.value.set(0x478dc9);sky.material.uniforms.light.value=1;town.add(sky)
  citySun=new T.DirectionalLight(0xffe1b7,2.4)
  town.add(citySun,citySun.target,new T.HemisphereLight(0xdcedff,0xb8a69b,1.75))
  Object.assign(citySun.shadow.camera,{left:-49,right:49,top:49,bottom:-49,near:1,far:280});citySun.shadow.camera.updateProjectionMatrix()
  citySun.shadow.mapSize.set(1024,1024);citySun.shadow.normalBias=.045
  let map=document.createElement('canvas');map.width=map.height=4096
- let c=map.getContext('2d');c.scale(6.4,6.4);c.translate(320,320)
- c.fillStyle='#788354';c.fillRect(-320,-320,640,640)
+ let c=map.getContext('2d');c.scale(4096/2400,4096/2400);c.translate(1200,1200)
+ c.fillStyle='#788354';c.fillRect(-1200,-1200,2400,2400)
+ for(let u=-1200;u<1200;u+=40)for(let w=-1200;w<1200;w+=40){
+ let zone=district(u,w)
+ if(zone==='NORTH HILLS'||zone==='MARINA'||zone==='OLD HARBOR')continue
+ c.fillStyle=zone==='WEST DOCKS'?'#8c8271':'#93918b';c.fillRect(u,w,40,40)
+ c.fillStyle='#676969';c.fillRect(u,w,40,8);c.fillRect(u,w,8,40)
+ }
  for(let [width,color] of [[23,'#989285'],[21,'#b7b4ac'],[15.6,'#ded8c8'],[15,'#41464a'],[14.1,'#595b5e']])roadLines(c,width,color)
  for(let s of [-1,1]){
- roadLines(c,.18,'#fff5df',s*6.72)
- roadLines(c,.16,'#ffc358',s*.18)
  for(let n of [2.2,4])roadLines(c,.5,'#151a1d29',s*n)
- roadLines(c,.14,'#eee9dd',s*4.93,[2,5])
+
  }
- for(let path of harborRoutes.slice(2))for(let k of [0,1]){
+ for(let path of harborRoutes.filter(q=>!q.closed))for(let k of [0,1]){
  let p=path.getPointAt(k),f=path.getTangentAt(k)
  c.save();c.translate(p.x,p.z);c.rotate(Math.atan2(f.z,f.x)+(k?pi:0))
  c.fillStyle='#525559';c.beginPath();c.arc(2,0,7.42,0,2*pi);c.fill()
@@ -1533,14 +1655,20 @@ function buildCity(){
  material.onBeforeCompile=shader=>{
  shader.uniforms.stone={value:texture}
  shader.fragmentShader='uniform sampler2D stone;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
- vec3 grit = texture2D(stone,vMapUv*91.).rgb;
+ vec3 grit = texture2D(stone,vMapUv*344.).rgb;
  diffuseColor.rgb *= clamp(.58+grit*3.2,.56,1.45);`)
  }
- let geo=new T.PlaneGeometry(640,640,280,280);geo.rotateX(-pi/2)
- let pos=geo.attributes.position
- for(let i=0;i<pos.count;i++)pos.setY(i,heightAt(pos.getX(i),pos.getZ(i)))
- geo.computeVertexNormals();mesh(geo,material,town).receiveShadow=true
- box(town,0x296481,0,-18,0,2000,.1,2000)
+ for(let u=-1200;u<1200;u+=200)for(let w=-1200;w<1200;w+=200){
+ let geo=new T.PlaneGeometry(200,200,80,80);geo.rotateX(-pi/2);geo.translate(u+100,0,w+100)
+ let pos=geo.attributes.position,uv=geo.attributes.uv
+ for(let j=0;j<pos.count;j++){
+ let a=pos.getX(j),b=pos.getZ(j)
+ pos.setY(j,heightAt(a,b));uv.setXY(j,.5+a/2400,.5-b/2400)
+ }
+ geo.computeVertexNormals()
+ let tile=mesh(geo,material,town);tile.receiveShadow=true;cityTiles.push([u+100,w+100,tile,580])
+ }
+ box(town,0x296481,0,-22,0,5600,.1,5600)
  let local=5612,next=()=> (local=local*16807%2147483647)/2147483647
  function facade(brick){
  let cv=document.createElement('canvas');cv.width=256;cv.height=512
@@ -1556,21 +1684,31 @@ function buildCity(){
  let t=new T.CanvasTexture(cv);t.colorSpace=T.SRGBColorSpace;return t
  }
  function batchCity(items,mat,geometry=cube){
+ let chunks=new Map()
+ for(let item of items){
+ let key=Math.floor(item[0]/300)*100+Math.floor(item[2]/300)
+ if(!chunks.has(key))chunks.set(key,[])
+ chunks.get(key).push(item)
+ }
+ for(let items of chunks.values()){
  let m=new T.InstancedMesh(geometry,mat,items.length),o=new T.Object3D()
- items.forEach(([x,y,z,w,h,l,angle=0,tint],j)=>{
- o.position.set(x,y,z);o.scale.set(w,h,l);o.rotation.y=angle;o.updateMatrix();m.setMatrixAt(j,o.matrix)
+ items.forEach(([x,y,z,w,h,l,angle=0,tint,slope=0],j)=>{
+ o.position.set(x,y,z);o.scale.set(w,h,l);o.rotation.set(0,angle,slope,"YXZ");o.updateMatrix();m.setMatrixAt(j,o.matrix)
  if(tint)m.setColorAt(j,new T.Color(tint))
  })
- m.castShadow=m.receiveShadow=true;town.add(m)
+ m.castShadow=m.receiveShadow=!mat.isMeshBasicMaterial;town.add(m)
+ cityTiles.push([Math.floor(items[0][0]/300)*300+150,Math.floor(items[0][2]/300)*300+150,m,mat.isMeshBasicMaterial?340:geometry===cube?610:465])
  }
- let brick=[],glass=[],trim=[],poles=[],bulbs=[],trees=[],plots=[]
- for(let route of harborRoutes)for(let s of [-1,1])for(let t=0;t<route.getLength();t+=24){
+
+ }
+ let occupied=new Map(),brick=[],glass=[],trim=[],poles=[],bulbs=[],trees=[]
+ for(let route of harborRoutes)for(let s of [-1,1])for(let t=0;t<route.getLength();t+=31){
  let p=route.getPointAt(t/route.getLength()),f=route.getTangentAt(t/route.getLength()),rot=Math.atan2(-f.z,f.x)
  let u=p.x-f.z*s*24,w=p.z+f.x*s*24
- if(nearestStreet(u,w).delta<21||plots.some(([a,b])=>Math.hypot(u-a,w-b)<22))continue
- plots.push([u,w])
- let y=heightAt(u,w),low=w>85||u<-95,h=low?15+next()*16:30+next()*57
- if((u<-198&&s===-1)||next()<.10){trees.push([u,y+5,w,11,14,1,rot]);continue}
+ if(nearestStreet(u,w).delta<21||(occupied.get(bin(u,w))||[]).some(([a,b])=>Math.hypot(u-a,w-b)<31))continue
+ indexNear(occupied,u,w,[u,w])
+ let y=heightAt(u,w),low=w>280||u<-380,h=low?15+next()*16:30+next()*57
+ if((u<-198&&s===-1&&w<0)||next()<.10){trees.push([u,y+5,w,11,14,1,rot]);continue}
  let shade=[0xffffef,0xd7d7d7,0xc9dafa,0xffe8c4][Math.floor(next()*4)]
  ;(low?brick:glass).push([u,y+h/2-1.5,w,19,h+3,17,rot,shade])
  trim.push([u,y+h,w,19.6,.65,17.6,rot],[u,y+h+1,w,9,2.4,7,rot],[u,y+3,w,20,.58,18,rot])
@@ -1579,16 +1717,49 @@ function buildCity(){
  let p=route.getPointAt(t/route.getLength()),f=route.getTangentAt(t/route.getLength())
  for(let s of [-1,1]){
  let u=p.x-f.z*s*9.65,w=p.z+f.x*s*9.65,y=heightAt(u,w)
- if(nearestStreet(u,w).delta<9)continue
+ if(nearestStreet(u,w).delta<9||spanAt(u,w,11))continue
  if((t+7)%42===0){
  poles.push([u,y+3.6,w,.15,7.3,.15],[u+f.z*s,y+7.2,w-f.x*s,2.2,.11,.15,Math.atan2(f.x,f.z)])
  bulbs.push([u+2*f.z*s,y+7.1,w-2*f.x*s,1,.2,.55])
  }else if(next()<.74)trees.push([u,y+3.35,w,5.6,7.1,1,next()*pi])
  }}
- for(let i=0;i<62;i++){
- let ang=i*2.4,h=40+next()*130
- glass.push([390*Math.cos(ang),h/2-22,390*Math.sin(ang),24,h,24,ang,0xdee8ef])
+ // Independent city blocks leave usable alleys and squares behind the street frontage.
+
+ for(let u=-1176;u<1200;u+=40)for(let w=-1176;w<1200;w+=40){
+ if(nearestStreet(u,w).delta<26||(occupied.get(bin(u,w))||[]).some(([a,b])=>Math.hypot(u-a,w-b)<32))continue
+ let zone=district(u,w)
+ if(next()<(zone==='NORTH HILLS'?.72:zone==='MARINA'?.56:.16))continue
+ let high=zone==='MIDTOWN'||zone==='EAST HEIGHTS'||zone==='TECH PARK',industrial=zone==='WEST DOCKS'
+ let h=industrial?11+next()*10:high?40+next()**2*125:15+next()*22,y=heightAt(u,w)
+ let width=industrial?31:20+next()*8,length=industrial?29:18+next()*10
+ let tint=[0xffdec0,0xe6f1ff,0xcca695,0xbac5cf,0xe2ceb3][Math.floor(next()*5)]
+ ;(high?glass:brick).push([u,y+h/2-2.5,w,width,h+5,length,0,tint])
+ trim.push([u,y+h,w,width+.6,.55,length+.6])
+ if(high)trim.push([u,y+h+2,w,width*.52,4,length*.52])
+ indexNear(occupied,u,w,[u,w])
  }
+ for(let [u,y,w,width,h,l,rot] of [...glass,...brick])solid(u,w,width+.5,l+.5,rot)
+ bridges(batchCity)
+ // Keep detailed paint independent of the resolution of the city-wide ground texture.
+ let stripes=[],yellow=[]
+ for(let path of harborRoutes){
+ let n=Math.ceil(path.getLength()/2)
+ for(let j=0;j<n;j++){
+ let p=path.getPointAt((j+.5)/n),f=path.getTangentAt((j+.5)/n)
+ if(!path.closed&&(j<5||n-j<6))continue
+ if(!path.closed&&spanAt(p.x,p.z)&&Math.max(Math.abs(f.x),Math.abs(f.z))>.99999)continue
+ for(let sign of [-1,1])for(let off of [.18,6.74,4.93]){
+ if(off===4.93&&j%4!==0)continue
+ let u=p.x-f.z*sign*off,w=p.z+f.x*sign*off
+ if(off>1&&nearestStreet(u,w).delta<off-.4)continue
+ let y=heightAt(u,w)+.038
+ ;(off<1?yellow:stripes).push([u,y,w,2.04,.014,.15,Math.atan2(-f.z,f.x),null,Math.atan((heightAt(u+f.x,w+f.z)-heightAt(u-f.x,w-f.z))/2)])
+ }
+ }
+ }
+ batchCity(stripes,new T.MeshBasicMaterial({color:0xedece0}))
+ batchCity(yellow,new T.MeshBasicMaterial({color:0xffbf42}))
+
  // Concrete kerbs, storefronts and tree lines set back from junctions.
  let curbs=[],benches=[],awnings=[],shopGlass=[]
  for(let route of harborRoutes)for(let s of [-1,1]){
@@ -1596,7 +1767,7 @@ function buildCity(){
  for(let j=0;j<count;j++){
  let p=route.getPointAt((j+.5)/count),f=route.getTangentAt((j+.5)/count)
  let u=p.x-f.z*s*7.71,w=p.z+f.x*s*7.71
- if(nearestStreet(u,w).delta<7.56||harborRoutes.slice(2).some(r=>[0,1].some(k=>r.getPointAt(k).distanceTo(p)<11)))continue
+ if(spanAt(u,w,9)||nearestStreet(u,w).delta<7.56||harborRoutes.filter(q=>!q.closed).some(r=>[0,1].some(k=>r.getPointAt(k).distanceTo(p)<11)))continue
  let y=heightAt(u,w)
  curbs.push([u,y-.12,w,3,.47,.32,Math.atan2(-f.z,f.x)])
  if(j%15===0){
@@ -1617,9 +1788,9 @@ function buildCity(){
  trim.push([a,ground+.7,b,.27,4,.23,angle])
  }
  }
- for(let k=0;k<460;k++){
- let u=next()*592-296,w=next()*592-296
- if(nearestStreet(u,w).delta<15||plots.some(([a,b])=>Math.hypot(u-a,w-b)<15))continue
+ for(let k=0;k<2600;k++){
+ let u=next()*2360-1180,w=next()*2360-1180
+ if(nearestStreet(u,w).delta<15||obstructed(u,w,3))continue
  let h=5+next()*8;trees.push([u,heightAt(u,w)+h*.46,w,h*.85,h,1,next()*pi])
  }
  batchCity(benches,new T.MeshStandardMaterial({color:0x7c4935}))
@@ -1649,7 +1820,7 @@ function buildCity(){
 function enterCity(){
  if(!save.cars[id])return
  if(!town)buildCity()
- cityMode=true;start();townTraffic();town.add(me);cam.clearViewOffset();keys={}
+ deck=null;mapSize(false);cityMode=true;start();townTraffic();town.add(me);cam.clearViewOffset();keys={}
  $('hud').hidden=true;$('pad').hidden=true;$('city').hidden=false
  let p=harborRoutes[0].getPointAt(.043),f=harborRoutes[0].getTangentAt(.043)
  x=p.x-f.z*3;d=p.z+f.x*3;camDir=heading=Math.atan2(-f.x,-f.z);v=steer=time=slip=0;last=performance.now();job=null;msgTime=-1;state=1
@@ -1670,6 +1841,11 @@ function visit(){
  if($('paint').disabled)return notice('Fixed paint')
  shopPanel(true);break
  case 'T':shopPanel(false);break
+ case '4':case '5':{
+ let b=flyovers[p[3]==='4'?0:1]
+ job={name:p[2],end:time+55,speed:0,bridge:b,route:[620,760,900,1012].map(t=>[b.ux*t,b.uz*t])}
+ notice('Take the ramp');break
+ }
  case '3':home();$('solo').checked=false;pickEvent(-1);break
  default:{
  let sprint=p[3]==='1'
@@ -1677,6 +1853,47 @@ function visit(){
  }
  }
 }
+function cityGPS(){
+ if(!atlas){
+ atlas=document.createElement('canvas');atlas.width=atlas.height=1280
+ let g=atlas.getContext('2d');g.translate(640,640);g.scale(1280/2400,1280/2400)
+ g.fillStyle='#112234';g.fillRect(-1200,-1200,2400,2400)
+ g.fillStyle='#20364a'
+ for(let group of blocks.values())for(let [u,w,h,l] of group)if(h>4)g.fillRect(u-h,w-l,h*2,l*2)
+ roadLines(g,17,'#6f90a9')
+ for(let b of flyovers){
+ g.beginPath();g.moveTo(b.ux*516,b.uz*516);g.lineTo(b.ux*1024,b.uz*1024)
+ g.strokeStyle='#ffb845';g.lineWidth=16;g.stroke()
+ }
+ }
+ let c=$('gps').getContext('2d');c.setTransform($('gps').width/218,0,0,$('gps').height/218,0,0)
+ let scale=wideMap?.088:.365
+ let X=u=>109+(u-(wideMap?0:x))*scale,Z=w=>109+(w-(wideMap?0:d))*scale
+ c.fillStyle='#051223';c.fillRect(0,0,218,218)
+ c.drawImage(atlas,X(-1200),Z(-1200),2400*scale,2400*scale)
+ c.textAlign='center';c.font=wideMap?'bold 8px Arial':'bold 13px Arial'
+ for(let [i,j,n,k] of places){c.fillStyle=+k?'#ffbf51':'#75edff';c.fillText(k,X(i),Z(j)+4)}
+ let target=job?.route[0]||waypoint
+ if(target){
+ let [u,w]=target,dx=X(u)-109,dz=Z(w)-109,m=Math.max(1,Math.abs(dx)/100,Math.abs(dz)/100)
+ c.strokeStyle='#ffde66';c.lineWidth=3;c.beginPath();c.arc(109+dx/m,109+dz/m,7,0,2*pi);c.stroke()
+ }
+ c.save();c.translate(X(x),Z(d));c.rotate(-heading);if(wideMap)c.scale(.56,.56);c.fillStyle='white';c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.fill();c.restore()
+}
+function mapSize(big){
+ wideMap=big
+ $('gps').width=$('gps').height=big?654:218
+  $('gps').style.width=big?'min(67vh,55vw)':''
+}
+$('gps').onclick=e=>{
+ if(!cityMode)return
+ if(job){notice('Press X to cancel event');return}
+ if(!wideMap)return mapSize(true)
+ let rect=$('gps').getBoundingClientRect()
+ waypoint=[(e.clientX-rect.left)/rect.width,(e.clientY-rect.top)/rect.height].map(a=>clamp((a-.5)*218/.088,-1196,1196))
+ mapSize(false)
+}
+
 function cityFrame(dt){
  if(state!==1)dt=0
  let spec=tuning(id),layout=$('layout').selectedIndex
@@ -1692,64 +1909,86 @@ function cityFrame(dt){
  for(let w of me.wheels){w.rotation.x-=v*dt/.34;w.rotation.y=w.position.z<0?-steer*.35:0}
  camDir+=Math.atan2(Math.sin(heading-camDir),Math.cos(heading-camDir))*(1-Math.exp(-dt*8))
  let sx=Math.sin(camDir),cz=Math.cos(camDir),back=[7.7,1.6,10][view],ahead=9+Math.abs(v)*.12
+ if(!deck)for(let t=.65;t<=back;t+=.35){
+ let a=x+sx*t,b=d+cz*t
+ if(obstructed(a,b,.35)){back=Math.max(.45,t-.5);break}
+ }
  let cx=x+sx*back,cd=d+cz*back
- cam.position.set(cx,Math.max(heightAt(cx,cd)+1.65,me.position.y+[3.1,1.7,4.5][view]+(heightAt(cx,cd)-me.position.y)*.68),cd)
- cam.lookAt(x-sx*ahead,heightAt(x-sx*ahead,d-cz*ahead)+.98,d-cz*ahead)
+ cam.position.set(cx,Math.max(level(cx,cd)+1.65,me.position.y+[3.1,1.7,4.5][view]+(level(cx,cd)-me.position.y)*.68),cd)
+ cam.lookAt(x-sx*ahead,level(x-sx*ahead,d-cz*ahead)+.98,d-cz*ahead)
  citySun.castShadow=$('quality').selectedIndex>0;citySun.position.set(x-48,me.position.y+86,d-54);citySun.target.position.copy(me.position)
  let near=nearest(),km=Math.round(Math.abs(v)*3.6)
  marker.visible=!!job
  if(job){
- let [i,j]=job.route[0];marker.position.set(i,heightAt(i,j)+2,j);marker.lookAt(x,marker.position.y,d)
+ let [i,j]=job.route[0];marker.position.set(i,level(i,j,job.bridge||null)+2,j);marker.lookAt(x,marker.position.y,d)
  if(time>job.end){notice('Time expired');job=null}
- else if(Math.hypot(x-i,d-j)<8){
+ else if(Math.hypot(x-i,d-j)<8&&(!job.bridge||deck===job.bridge)){
  if(km<job.speed){job=null;notice('Below 90 km/h • Try again')}
  else if(job.route.length===1){save.cash+=450;persist();notice('Event complete • +$450');signal(0);job=null}
  else{job.route.shift();signal(1)}
  }
  }
- let c=$('gps').getContext('2d');c.fillStyle='#091528';c.fillRect(0,0,218,218)
- c.save();c.translate(109,109);c.scale(.39,.39);roadLines(c,13,'#668299');c.restore()
- c.font='bold 14px Arial';c.textAlign='center'
- for(let [i,j,n,k] of places){c.fillStyle=+k?'#ffbf51':'#75edff';c.fillText(k,109+i*.39,114+j*.39)}
- if(job){let [i,j]=job.route[0];c.strokeStyle='orange';c.lineWidth=3;c.beginPath();c.arc(109+i*.39,109+j*.39,10,0,2*pi);c.stroke()}
- c.save();c.translate(109+x*.39,109+d*.39);c.rotate(-heading);c.fillStyle='white';c.beginPath();c.moveTo(0,-9);c.lineTo(6,7);c.lineTo(0,4);c.lineTo(-6,7);c.fill();c.restore()
- $('nav').innerHTML='<small>NEW HARBOR　 /　 '+dollars(save.cash)+'</small><h2>'+km+' km/h　'+'<small>DAMAGE OFF</small></h2>'+(state===2?'Paused • P':job?job.name+'　'+Math.ceil(job.end-time)+' s<br>'+(job.speed?'Cross at '+job.speed+'+ km/h':'Gold gates left • '+job.route.length):time<msgTime?cityMsg:near?'[E]　'+near[2]:'G Garage　P Paint　T Tuning　R Repair<br>1 Sprint　2 Speed　3 Race')+'<br>Esc　/　Exit city'
+ if(waypoint&&Math.hypot(x-waypoint[0],d-waypoint[1])<10){waypoint=null;notice('Destination reached')}
+ cityGPS()
+ let under=spanAt(x,d),zone=deck?deck.name+' • OVERPASS':under&&rise(along(under,x,d))>4?under.name+' • UNDERPASS':district(x,d)
+ for(let [u,w,tile,limit] of cityTiles)tile.visible=Math.abs(u-x)<limit&&Math.abs(w-d)<limit
+ citySky.position.copy(cam.position)
+ $('nav').innerHTML='<small>'+zone+'　 /　 '+dollars(save.cash)+'</small><h2>'+km+' km/h　'+'<small>DAMAGE OFF</small></h2>'+(state===2?'Paused • P':job?job.name+'　'+Math.ceil(job.end-time)+' s<br>'+(job.speed?'Cross at '+job.speed+'+ km/h':'Gold gates left • '+job.route.length):time<msgTime?cityMsg:near?'[E]　'+near[2]:'G Garage　P Paint　T Tuning　R Repair<br>1 Sprint　2 Speed　3 Race<br>4 / 5 Overpass runs')+(waypoint&&!job?'<br>Destination • '+Math.round(Math.hypot(x-waypoint[0],d-waypoint[1]))+' m':'')+(job||waypoint?'<br>X • Cancel':'')+'<br>N • '+(wideMap?'Click map to set destination':'Metro map')+'　 Esc • Exit'
  cityCars(dt);engine(dt);r.render(town,cam)
 }
 let cityFleet=[]
 function harborPose(car,u,w,yawAngle,roll=0){
- let sx=Math.sin(yawAngle),cz=Math.cos(yawAngle),h=heightAt(u,w)
- let slope=(heightAt(u-sx,w-cz)-heightAt(u+sx,w+cz))*.5
- let bank=(heightAt(u+cz,w-sx)-heightAt(u-cz,w+sx))*.5
+ let floor=(x,z)=>level(x,z,car===me?deck:null)
+ let sx=Math.sin(yawAngle),cz=Math.cos(yawAngle),h=floor(u,w)
+ let slope=(floor(u-sx,w-cz)-floor(u+sx,w+cz))*.5
+ let bank=(floor(u+cz,w-sx)-floor(u-cz,w+sx))*.5
  car.position.set(u,h+.018,w)
  car.rotation.set(Math.atan(slope),yawAngle,Math.atan(bank)+roll,'YXZ')
 }
 function townTraffic(){
  cityFleet=bots.map((b,i)=>{
  town.add(b);b.visible=true
- return {b,route:harborRoutes[i%2],speed:11+i,t:(.13+i*.177)%1,dir:i%3===1?-1:1}
+ return {b,route:harborRoutes[loops[i%loops.length]],speed:11+i,t:(.13+i*.177)%1,dir:i%3===1?-1:1}
  })
 }
 function cityCars(dt){
+ // Reuse the six vehicles on nearby beltways as the player crosses districts.
+
  for(let o of cityFleet){
- let {b,route,dir}=o,p=route.getPointAt(o.t),f=route.getTangentAt(o.t).multiplyScalar(dir)
+ let {b,route,dir}=o,p=route.getPointAt(o.t)
+ if(dt&&Math.hypot(x-p.x,d-p.z)>310&&time>=(o.nextCheck||0)){
+ o.nextCheck=time+2
+ let best=300
+ for(let ix of loops){
+ let curve=harborRoutes[ix]
+ for(let j=0;j<96;j++){
+ let q=curve.getPointAt(j/96),dist=Math.hypot(x-q.x,d-q.z)
+ if(dist>=best)continue
+ let t=(1+j/96+dir*(o.speed%2?1:-1)*(125+(o.speed-11)*17)/curve.getLength())%1
+ let candidate=curve.getPointAt(t)
+ if(Math.hypot(candidate.x-x,candidate.z-d)<115||cityFleet.some(a=>a!==o&&a.route===curve&&a.route.getPointAt(a.t).distanceTo(candidate)<25))continue
+ best=dist;route=o.route=curve;o.t=t;p=candidate
+ }
+ }
+ }
+ let f=route.getTangentAt(o.t).multiplyScalar(dir)
  p.x-=f.z*3;p.z+=f.x*3
  let dx=x-p.x,dz=d-p.z,front=dx*f.x+dz*f.z,lat=dx*f.z-dz*f.x
- let stop=front>0&&front<10&&Math.abs(lat)<2.5
- if(dt&&Math.abs(front)<4.3&&Math.abs(lat)<2.05){
+ let stop=!deck&&front>0&&front<10&&Math.abs(lat)<2.5
+ if(!deck&&dt&&Math.abs(front)<4.3&&Math.abs(lat)<2.05){
  let closing=v*(-Math.sin(heading)*dx-Math.cos(heading)*dz)
  if(closing<0)v*=-.18
  }
  if(!stop)o.t=(o.t+1+dir*dt*o.speed/route.getLength())%1
- harborPose(b,p.x,p.z,Math.atan2(-f.x,-f.z))
+ b.visible=Math.hypot(dx,dz)<235;harborPose(b,p.x,p.z,Math.atan2(-f.x,-f.z))
  if(!stop)for(let w of b.wheels)w.rotation.x-=o.speed*dt/.34
  }
 }
 function cityStep(h,input,gas,brake,spec){
  time+=h
- let s=Math.abs(v),sx=Math.sin(heading),cz=Math.cos(heading)
+ let previous=heading,s=Math.abs(v),sx=Math.sin(heading),cz=Math.cos(heading)
  steer+=(input-steer)*(1-Math.exp(-h*(!input||input*steer<0?14:8)))
- let incline=heightAt(x-sx,d-cz)-heightAt(x,d)
+ let incline=level(x-sx,d-cz)-level(x,d)
  let drag=.32+.027*s+.0027*s*s
  v=clamp(v+h*(gas*(v<0?spec.brakes:spec.acc)-brake*(v>0?spec.brakes:4.8)-incline*6),-10,53)
  v=Math.sign(v)*Math.max(0,Math.abs(v)-drag*h)
@@ -1760,19 +1999,25 @@ function cityStep(h,input,gas,brake,spec){
  let cap=Math.min(1.54,(sim?12:16)*spec.grip/Math.max(s,1))
  let road=nearestStreet(x,d),align=Math.atan2(cz*road.fx-sx*road.fz,-sx*road.fx-cz*road.fz)
  if(Math.abs(align)>pi/2)align-=Math.sign(align)*pi
- let assist=sim||keys.Space||input||Math.abs(align)>.63?0:align*Math.min(2.25,s*.15)
+ let assist=deck||road.delta>6||sim||keys.Space||input||Math.abs(align)>.63?0:align*Math.min(2.25,s*.15)
  heading-=clamp(turn+(keys.Space?steer*.32:0)+assist,-cap,cap)*h
+ if(!allowed(x,d))heading=previous
  let u=x-Math.sin(heading)*v*h,w=d-Math.cos(heading)*v*h
- let edge=nearestStreet(u,w)
- if(edge.delta>7.15){
- let normal=Math.atan2(-edge.fx,-edge.fz)
- if(Math.cos(normal-heading)<0)normal+=pi
- let angle=Math.atan2(Math.sin(normal-heading),Math.cos(normal-heading))
- if(Math.abs(angle)>1.22)v*=-.12
- else {heading+=angle*(1-Math.exp(-h*10));v*=Math.exp(-h*1.45)}
- u=edge.bx+(u-edge.bx)*7.14/edge.delta;w=edge.bz+(w-edge.bz)*7.14/edge.delta
+ // A vehicle changes level only through a ramp mouth.
+ if(deck){
+ let t=along(deck,u,w)
+ if(t<=516||t>=1024)deck=null
+ }else{
+ let b=spanAt(u,w,6.45)
+ if(b&&(along(b,x,d)<=516||along(b,x,d)>=1024))deck=b
  }
- x=u;d=w
+ if(allowed(u,w)){x=u;d=w}
+ else{
+ if(Math.abs(u-x)>.0001&&allowed(u,d))x=u
+ else if(allowed(x,w))d=w
+ v*=Math.exp(-h*7)
+ }
+
 }
 function shopPanel(paint){
  let panel=$('outlet')
@@ -1830,7 +2075,7 @@ $('menu').hidden=true;$('hud').hidden=false;$('pad').hidden=!matchMedia('(pointe
 }
 $('go').onclick=()=>{$('go').blur();if(!save.cars[id])start();else if($('solo').checked)pickEvent(-1);else schedule()}
 onkeydown=e=>{let k=e.code;keys[k]=true;if(e.repeat)return;if(k==='KeyM')mute=!mute;
-if(cityMode){if($('outlet').open)return;if(k==='Escape')home();if(k==='KeyE')visit();if(k==='KeyC')view=(view+1)%3;if(k==='KeyP')state=3-state;return}if(!state){
+if(cityMode){if($('outlet').open)return;if(k==='Escape')home();if(k==='KeyN')mapSize(!wideMap);if(k==='KeyX'){waypoint=null;job=null;notice('Navigation cleared')}if(k==='KeyE')visit();if(k==='KeyC')view=(view+1)%3;if(k==='KeyP')state=3-state;return}if(!state){
  if(!document.querySelector('dialog[open]')&&!e.target.matches('select,input')&&['ArrowLeft','ArrowRight'].includes(k)){e.preventDefault();choose(k==='ArrowLeft'?-1:1)}
  return}
 if(k==='Escape')home();if(k==='KeyC')view=(view+1)%3;if(k==='KeyR')start();if(k==='KeyP')state=3-state}
